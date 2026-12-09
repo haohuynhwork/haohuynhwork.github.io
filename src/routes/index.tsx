@@ -124,7 +124,7 @@ function Home() {
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-1">
             {Object.entries(me.links).map(([label, href]) => (
-              <Button key={label} variant="ghost" size="sm" className="capitalize hover:bg-background/10 hover:text-primary" asChild>
+              <Button key={label} variant="ghost" size="sm" className="hover:bg-background/10 hover:text-primary" asChild>
                 <a href={href} target="_blank" rel="noreferrer">{label} <ArrowUpRight /></a>
               </Button>
             ))}

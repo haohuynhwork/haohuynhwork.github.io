@@ -30,9 +30,11 @@ export const me = {
   // Online
   website: "https://haohuynhwork.github.io",
   links: {
-    github: "https://github.com/haohuynhwork",
-    linkedin: "https://www.linkedin.com/in/hao-huynh-1a155b429/",
-    x: "https://x.com/",
+    // The key is the button label.
+    GitHub: "https://github.com/haohuynhwork",
+    LinkedIn: "https://www.linkedin.com/in/hao-huynh-1a155b429/",
+    Facebook: "https://www.facebook.com/profile.php?id=61592766149581",
+    X: "https://x.com/",
   },
 } as const;
 
