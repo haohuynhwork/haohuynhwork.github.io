@@ -34,6 +34,7 @@ export const me = {
     GitHub: "https://github.com/haohuynhwork",
     LinkedIn: "https://www.linkedin.com/in/hao-huynh-1a155b429/",
     Facebook: "https://www.facebook.com/profile.php?id=61592766149581",
+    Telegram: "https://t.me/haohuynhtn",
     X: "https://x.com/",
   },
 } as const;
