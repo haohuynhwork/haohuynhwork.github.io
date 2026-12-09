@@ -1,4 +1,6 @@
-import { useEffect, useState } from "react";
+import { Picture } from "@/components/picture";
+import { useEffect, useRef, useState } from "react";
+import { openLightbox } from "./lightbox/lightbox";
 import {
   Carousel,
   type CarouselApi,
@@ -8,6 +10,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import type { Media } from "@/lib/data";
+import { mediaUrl } from "@/lib/media";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +28,16 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
     return () => { api.off("select", on); };
   }, [api]);
 
+  // Click a slide to see it full screen (GLightbox). Embla swallows the click
+  // that ends a drag, so swiping doesn't open it.
+  const open = useRef<{ destroy: () => void }>(undefined);
+  useEffect(() => () => open.current?.destroy(), []);
+  const zoom = (i: number) =>
+    void openLightbox(items.map((m) => ({ href: mediaUrl(m.src), type: m.type, title: l(m.caption) })), i).then((lb) => {
+      open.current?.destroy();
+      open.current = lb;
+    });
+
   return (
     <div className="mt-10">
       <Carousel setApi={setApi} opts={{ loop: true }} className="group">
@@ -32,12 +45,17 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
           {items.map((m, i) => (
             <CarouselItem key={m.src}>
               <figure>
-                <div className="glass overflow-hidden rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => zoom(i)}
+                  aria-label={`${l(m.caption)} — full screen`}
+                  className="glass block w-full cursor-zoom-in overflow-hidden rounded-lg"
+                >
                   {m.type === "video" ? (
                     <video
                       className="aspect-[16/10] w-full object-cover"
-                      src={m.src}
-                      poster={m.poster}
+                      src={mediaUrl(m.src)}
+                      poster={mediaUrl(m.poster)}
                       autoPlay
                       muted
                       loop
@@ -46,15 +64,16 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
                       aria-label={l(m.caption)}
                     />
                   ) : (
-                    <img
+                    <Picture
                       className="aspect-[16/10] w-full object-cover"
                       src={m.src}
+                      sizes="(min-width: 1024px) 992px, 100vw"
                       alt={`${title} — ${l(m.caption)}`}
                       loading={i === 0 ? "eager" : "lazy"}
                       decoding="async"
                     />
                   )}
-                </div>
+                </button>
                 <figcaption className="mt-3 text-center text-sm text-muted-foreground">{l(m.caption)}</figcaption>
               </figure>
             </CarouselItem>
@@ -77,7 +96,7 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
               i === current ? "border-secondary" : "border-transparent opacity-60 hover:opacity-100",
             )}
           >
-            <img src={m.type === "video" ? m.poster : m.src} alt="" className="aspect-[16/10] w-full object-cover" loading="lazy" />
+            <Picture src={m.type === "video" ? m.poster : m.src} sizes="(min-width: 1024px) 240px, 25vw" alt="" className="aspect-[16/10] w-full object-cover" loading="lazy" />
             {m.type === "video" && (
               <span className="absolute inset-0 grid place-items-center">
                 <span className="grid size-6 place-items-center rounded-full bg-black/55 text-[10px] text-white">▶</span>

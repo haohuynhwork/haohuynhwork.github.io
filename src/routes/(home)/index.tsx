@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/fx";
-import { Wave } from "@/components/wave";
+import { Greeting } from "./-lib/greeting/greeting";
+import { Wave } from "./-lib/wave/wave";
 import { ProjectCard } from "@/components/project-card";
 import { TechBadge } from "@/components/tech-badge";
 import { Badge } from "@/components/ui/badge";
@@ -11,7 +12,7 @@ import { locationOf, me, phoneDisplay, phoneHref } from "@/config/me";
 import { experience, latestProjects, profile, skillGroups } from "@/lib/data";
 import { useI18n } from "@/lib/i18n";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/(home)/")({ component: Home });
 
 function Home() {
   const { t, l } = useI18n();
@@ -22,24 +23,24 @@ function Home() {
         <div aria-hidden className="pointer-events-none absolute -top-14 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
           <Wave />
         </div>
-        <Reveal><Badge variant="outline" className="glass mb-6 gap-1.5 py-1">
+        <Reveal intro><Badge variant="outline" className="glass mb-6 gap-1.5 py-1">
           <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-green-500 opacity-75" /><span className="relative inline-flex size-2 rounded-full bg-green-500" /></span>
           <MapPin className="size-3" />
           <span className="hidden sm:inline">{locationOf(l)}</span>
           <span className="sm:hidden">{locationOf(l, true)}</span>
         </Badge></Reveal>
         {me.nickname && (
-          <Reveal delay={50}>
-            <p className="mb-3 text-lg text-muted-foreground sm:text-xl">
-              {t.hero.greeting} <span className="font-medium text-foreground">{me.nickname}</span> <span className="inline-block origin-[70%_70%] animate-[wave_2.4s_ease-in-out_1]">👋</span>
-            </p>
+          <Reveal intro delay={50}>
+            <Greeting>
+              {t.hero.greeting} <span className="font-medium text-foreground">{me.nickname}</span>
+            </Greeting>
           </Reveal>
         )}
-        <Reveal delay={100}><h1 className="max-w-3xl text-balance font-serif text-4xl leading-[1.05] tracking-tight min-[400px]:text-5xl sm:text-7xl">
+        <Reveal intro delay={100}><h1 className="max-w-3xl text-balance font-serif text-4xl leading-[1.05] tracking-tight min-[400px]:text-5xl sm:text-7xl">
           {l(profile.role)}. <br />
           <em className="text-gradient pr-2">{l(profile.tagline)}</em>
         </h1></Reveal>
-        <Reveal delay={250}><div className="mt-10 flex flex-wrap gap-3">
+        <Reveal intro delay={250}><div className="mt-10 flex flex-wrap gap-3">
           <Button size="lg" className="shadow-lg shadow-primary/40 transition-transform hover:-translate-y-0.5" asChild>
             <Link to="/projects">{t.hero.viewWork} <ArrowRight /></Link>
           </Button>
@@ -57,7 +58,7 @@ function Home() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {latestProjects(3).map((p, i) => (
             <Reveal key={p.slug} delay={i * 120} className="h-full">
-              <ProjectCard project={p} />
+              <ProjectCard project={p} priority={i === 0} />
             </Reveal>
           ))}
         </div>
@@ -121,13 +122,6 @@ function Home() {
                 <a href={phoneHref}><Phone /> {phoneDisplay}</a>
               </Button>
             )}
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-1">
-            {Object.entries(me.links).map(([label, href]) => (
-              <Button key={label} variant="ghost" size="sm" className="capitalize hover:bg-background/10 hover:text-primary" asChild>
-                <a href={href} target="_blank" rel="noreferrer">{label} <ArrowUpRight /></a>
-              </Button>
-            ))}
           </div>
           </div>
         </div></Reveal>

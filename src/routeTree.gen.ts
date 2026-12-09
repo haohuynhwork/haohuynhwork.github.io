@@ -9,17 +9,12 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as CursorsRouteImport } from './routes/cursors'
 import { Route as SubnetRouteImport } from './routes/subnet'
+import { Route as homeIndexRouteImport } from './routes/(home)/index'
 import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects/$slug'
+import { Route as ProjectsSlugRouteRouteImport } from './routes/projects/$slug/route'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const CursorsRoute = CursorsRouteImport.update({
   id: '/cursors',
   path: '/cursors',
@@ -30,65 +25,68 @@ const SubnetRoute = SubnetRouteImport.update({
   path: '/subnet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const homeIndexRoute = homeIndexRouteImport.update({
+  id: '/(home)/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
   id: '/projects/',
   path: '/projects/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+const ProjectsSlugRouteRoute = ProjectsSlugRouteRouteImport.update({
   id: '/projects/$slug',
   path: '/projects/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/cursors': typeof CursorsRoute
   '/subnet': typeof SubnetRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRouteRoute
+  '/': typeof homeIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/cursors': typeof CursorsRoute
   '/subnet': typeof SubnetRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRouteRoute
+  '/': typeof homeIndexRoute
   '/projects': typeof ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/cursors': typeof CursorsRoute
   '/subnet': typeof SubnetRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
+  '/projects/$slug': typeof ProjectsSlugRouteRoute
+  '/(home)/': typeof homeIndexRoute
   '/projects/': typeof ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cursors' | '/subnet' | '/projects/$slug' | '/projects/'
+  fullPaths: '/cursors' | '/subnet' | '/projects/$slug' | '/' | '/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cursors' | '/subnet' | '/projects/$slug' | '/projects'
+  to: '/cursors' | '/subnet' | '/projects/$slug' | '/' | '/projects'
   id:
-    '__root__' | '/' | '/cursors' | '/subnet' | '/projects/$slug' | '/projects/'
+    | '__root__'
+    | '/cursors'
+    | '/subnet'
+    | '/projects/$slug'
+    | '/(home)/'
+    | '/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   CursorsRoute: typeof CursorsRoute
   SubnetRoute: typeof SubnetRoute
-  ProjectsSlugRoute: typeof ProjectsSlugRoute
+  ProjectsSlugRouteRoute: typeof ProjectsSlugRouteRoute
+  homeIndexRoute: typeof homeIndexRoute
   ProjectsIndexRoute: typeof ProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/cursors': {
       id: '/cursors'
       path: '/cursors'
@@ -103,6 +101,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SubnetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(home)/': {
+      id: '/(home)/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof homeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/': {
       id: '/projects/'
       path: '/projects'
@@ -114,17 +119,17 @@ declare module '@tanstack/react-router' {
       id: '/projects/$slug'
       path: '/projects/$slug'
       fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
+      preLoaderRoute: typeof ProjectsSlugRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   CursorsRoute: CursorsRoute,
   SubnetRoute: SubnetRoute,
-  ProjectsSlugRoute: ProjectsSlugRoute,
+  ProjectsSlugRouteRoute: ProjectsSlugRouteRoute,
+  homeIndexRoute: homeIndexRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -160,12 +160,12 @@ export function TechIcon({ name, className }: { name: string; className?: string
   if (brand)
     return (
       <>
-        <img src={brand.light} style={style} alt="" aria-hidden title={brand.title} className={cn("size-3.5 shrink-0 dark:hidden", className)} />
-        <img src={brand.dark} style={style} alt="" aria-hidden title={brand.title} className={cn("hidden size-3.5 shrink-0 dark:block", className)} />
+        <img src={brand.light} loading="lazy" style={style} alt="" aria-hidden title={brand.title} className={cn("size-3.5 shrink-0 dark:hidden", className)} />
+        <img src={brand.dark} loading="lazy" style={style} alt="" aria-hidden title={brand.title} className={cn("hidden size-3.5 shrink-0 dark:block", className)} />
       </>
     );
   const src = LOGOS[name];
-  if (src) return <img src={src} style={style} alt="" aria-hidden className={cn("size-3.5 shrink-0 object-contain", className)} />;
+  if (src) return <img src={src} loading="lazy" style={style} alt="" aria-hidden className={cn("size-3.5 shrink-0 object-contain", className)} />;
   const tile = TILE[name];
   if (tile)
     return (

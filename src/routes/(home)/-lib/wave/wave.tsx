@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import "./wave.css";
 
 // Animated color-wave background: a WebGL fragment shader draws flowing
 // noise in the site palette, masked to a curved diagonal ribbon on the

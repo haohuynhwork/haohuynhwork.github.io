@@ -7,10 +7,10 @@ import type { Localized } from "@/lib/i18n";
 
 export const me = {
   // Name
-  fullName: "Your Full Name",
+  fullName: "Huỳnh Chí Hào",
   shortName: "Hào Huỳnh", // shown in the header, footer and page title
-  givenName: "Your", // first name, e.g. "Hao"
-  familyName: "Name", // last name, e.g. "Huynh"
+  givenName: "Hào", // first name, e.g. "Hao"
+  familyName: "Huỳnh", // last name, e.g. "Huynh"
   nickname: "Hào", // what friends call you, e.g. "Hao" — shown as "Hi, I'm …" in the hero; leave "" to hide
 
   // Contact
@@ -28,11 +28,14 @@ export const me = {
   timezone: "Asia/Ho_Chi_Minh",
 
   // Online
-  website: "https://your-portfolio.example",
+  website: "https://haohuynhwork.github.io",
   links: {
-    github: "https://github.com/haohuynhwork",
-    linkedin: "https://www.linkedin.com/in/hao-huynh-1a155b429/",
-    x: "https://x.com/",
+    // The key is the button label.
+    GitHub: "https://github.com/haohuynhwork",
+    LinkedIn: "https://www.linkedin.com/in/hao-huynh-1a155b429/",
+    Facebook: "https://www.facebook.com/profile.php?id=61592766149581",
+    Telegram: "https://t.me/haohuynhtn",
+    X: "https://x.com/haohuynhwork",
   },
 } as const;
 

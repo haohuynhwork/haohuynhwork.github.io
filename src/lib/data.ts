@@ -3,23 +3,23 @@
 // Text shown to visitors has an English (en) and Vietnamese (vi) version.
 import type { Localized } from "@/lib/i18n";
 
-/** A slide in a project's gallery. Files live in public/projects/<slug>/. */
+/** A slide in a project's gallery. Files live in src/media/<slug>/ (paths resolved by lib/media.ts). */
 export type Media =
   | { type: "video"; src: string; poster: string; caption: Localized }
   | { type: "image"; src: string; caption: Localized };
 
 const media = (slug: string, captions: [Localized, Localized, Localized]): { cover: string; gallery: Media[] } => ({
-  cover: `/projects/${slug}/cover.webp`,
+  cover: `/media/${slug}/cover.webp`,
   gallery: [
-    { type: "video", src: `/projects/${slug}/demo.mp4`, poster: `/projects/${slug}/poster.webp`, caption: captions[0] },
-    { type: "image", src: `/projects/${slug}/cover.webp`, caption: captions[1] },
-    { type: "image", src: `/projects/${slug}/screen-1.webp`, caption: { en: "In progress", vi: "Đang thao tác" } },
-    { type: "image", src: `/projects/${slug}/screen-2.webp`, caption: captions[2] },
+    { type: "video", src: `/media/${slug}/demo.mp4`, poster: `/media/${slug}/poster.webp`, caption: captions[0] },
+    { type: "image", src: `/media/${slug}/cover.webp`, caption: captions[1] },
+    { type: "image", src: `/media/${slug}/screen-1.webp`, caption: { en: "In progress", vi: "Đang thao tác" } },
+    { type: "image", src: `/media/${slug}/screen-2.webp`, caption: captions[2] },
   ],
 });
 
 /** For projects without screenshots yet: a generated cover and no gallery. */
-const coverOnly = (slug: string): { cover: string; gallery: Media[] } => ({ cover: `/projects/${slug}/cover.svg`, gallery: [] });
+const coverOnly = (slug: string): { cover: string; gallery: Media[] } => ({ cover: `/media/${slug}/cover.svg`, gallery: [] });
 
 export const profile = {
   role: { en: "Full-stack Engineer", vi: "Kỹ sư Full-stack" } as Localized,
@@ -35,23 +35,6 @@ export const profile = {
 
 export const projects = [
   {
-    slug: "subnet",
-    title: "Subnet",
-    year: "2026",
-    summary: {
-      en: "An IPv4 subnet calculator in Rust, running in the browser via WebAssembly.",
-      vi: "Công cụ chia mạng con IPv4 viết bằng Rust, chạy trên trình duyệt qua WebAssembly.",
-    } as Localized,
-    description: {
-      en: "A Rust library, CLI and WebAssembly module for subnetting: network details, fixed-length splits by subnet or host count, VLSM allocation, route summarization and overlap checks. The bit math is hand-written and unit-tested, and the same core powers the live calculator on this site.",
-      vi: "Thư viện Rust, công cụ dòng lệnh và module WebAssembly để chia mạng: thông tin mạng, chia đều theo số mạng hoặc số host, cấp phát VLSM, gộp tuyến và kiểm tra chồng lấn. Phép tính bit được tự viết và kiểm thử, và cùng lõi đó chạy công cụ trực tiếp trên trang này.",
-    } as Localized,
-    tags: ["Rust", "WebAssembly", "React", "TypeScript"],
-    href: "https://github.com/",
-    demo: "/subnet",
-    ...coverOnly("subnet"),
-  },
-  {
     slug: "monokit",
     title: "Monokit",
     year: "2026",
@@ -65,51 +48,18 @@ export const projects = [
     } as Localized,
     tags: ["TanStack Start", "React", "NestJS", "GraphQL", "Prisma", "Postgres", "Valkey", "Socket.IO", "Tailwind", "shadcn/ui", "Docker"],
     href: "https://github.com/",
-    ...media("monokit", [
-      { en: "Building a page from blocks", vi: "Dựng trang từ các khối" },
-      { en: "Block editor with live settings", vi: "Trình soạn khối với cài đặt trực tiếp" },
-      { en: "Dark mode", vi: "Chế độ tối" },
-    ]),
-  },
-  {
-    slug: "ledger",
-    title: "Ledger",
-    year: "2025",
-    summary: {
-      en: "Real-time spend tracking for small teams.",
-      vi: "Theo dõi chi tiêu theo thời gian thực cho nhóm nhỏ.",
-    } as Localized,
-    description: {
-      en: "Card transactions stream in, get categorised automatically, and roll up into budgets the whole team can see.",
-      vi: "Giao dịch thẻ được cập nhật liên tục, tự động phân loại và tổng hợp vào ngân sách mà cả nhóm đều xem được.",
-    } as Localized,
-    tags: ["TypeScript", "WebSockets", "shadcn/ui"],
-    href: "https://github.com/",
-    ...media("ledger", [
-      { en: "Transactions streaming in live", vi: "Giao dịch cập nhật trực tiếp" },
-      { en: "Team spending dashboard", vi: "Bảng điều khiển chi tiêu của nhóm" },
-      { en: "Dark mode", vi: "Chế độ tối" },
-    ]),
-  },
-  {
-    slug: "atlas",
-    title: "Atlas",
-    year: "2024",
-    summary: {
-      en: "Internal docs search across every tool.",
-      vi: "Tìm kiếm tài liệu nội bộ trên mọi công cụ.",
-    } as Localized,
-    description: {
-      en: "Indexes wikis, tickets and repos into one fast search box with keyboard-first navigation.",
-      vi: "Lập chỉ mục wiki, ticket và repo vào một ô tìm kiếm nhanh, điều hướng hoàn toàn bằng bàn phím.",
-    } as Localized,
-    tags: ["Search", "Node.js", "Vite"],
-    href: "https://github.com/",
-    ...media("atlas", [
-      { en: "Search as you type", vi: "Tìm kiếm ngay khi gõ" },
-      { en: "One search box for every tool", vi: "Một ô tìm kiếm cho mọi công cụ" },
-      { en: "Dark mode", vi: "Chế độ tối" },
-    ]),
+    cover: "/media/monokit/site-home.webp",
+    gallery: [
+      { type: "image", src: "/media/monokit/site-home.webp", caption: { en: "Public site home page, built from blocks", vi: "Trang chủ công khai, dựng từ các khối" } },
+      { type: "image", src: "/media/monokit/site-shop.webp", caption: { en: "Storefront with search, sorting and categories", vi: "Cửa hàng với tìm kiếm, sắp xếp và danh mục" } },
+      { type: "image", src: "/media/monokit/admin-editor.webp", caption: { en: "Block editor for the home page", vi: "Trình soạn khối cho trang chủ" } },
+      { type: "image", src: "/media/monokit/admin-products.webp", caption: { en: "Admin product list with filters and bulk actions", vi: "Danh sách sản phẩm trong trang quản trị, có bộ lọc và thao tác hàng loạt" } },
+      ...media("monokit", [
+        { en: "Building a page from blocks", vi: "Dựng trang từ các khối" },
+        { en: "Block editor with live settings", vi: "Trình soạn khối với cài đặt trực tiếp" },
+        { en: "Dark mode", vi: "Chế độ tối" },
+      ]).gallery,
+    ] as Media[],
   },
   {
     slug: "weather-app",
@@ -127,69 +77,133 @@ export const projects = [
     href: "https://github.com/haohuynhtn2005/thoi-tiet",
     ...coverOnly("weather-app"),
   },
+  // {
+  //   slug: "ttr-pay",
+  //   /** Client work: shown with title, text and live link only — no screenshots or stack. */
+  //   client: true,
+  //   title: "TTR Pay",
+  //   year: "2025",
+  //   summary: {
+  //     en: "A scalable banking platform processing thousands of transactions daily.",
+  //     vi: "Nền tảng ngân hàng mở rộng tốt, xử lý hàng nghìn giao dịch mỗi ngày.",
+  //   } as Localized,
+  //   description: {
+  //     en: "Built at TTR IT VN. GitLab CI/CD for testing and deployment, 60% faster dashboards from optimised SQL, Telegram alerts for real-time error detection, and a KYC/KYB onboarding split into simple steps.",
+  //     vi: "Phát triển tại TTR IT VN. CI/CD với GitLab cho kiểm thử và triển khai, dashboard nhanh hơn 60% nhờ tối ưu SQL, cảnh báo lỗi thời gian thực qua Telegram và quy trình KYC/KYB được chia thành các bước đơn giản.",
+  //   } as Localized,
+  //   tags: ["NestJS", "PostgreSQL", "Redis", "Next.js", "Tailwind CSS", "Docker"],
+  //   href: "https://app.ttrpay.net/",
+  //   cover: "/media/ttr-pay/cover.webp",
+  //   gallery: [{ type: "image", src: "/media/ttr-pay/cover.webp", caption: { en: "Merchant sign-in", vi: "Đăng nhập cho merchant" } }] as Media[],
+  // },
+  // {
+  //   slug: "my-aga",
+  //   /** Client work: shown with title, text and live link only — no screenshots or stack. */
+  //   client: true,
+  //   title: "My AGA",
+  //   year: "2025",
+  //   summary: {
+  //     en: "A fast, SEO-friendly corporate platform managing 1000+ products.",
+  //     vi: "Nền tảng doanh nghiệp nhanh, chuẩn SEO, quản lý hơn 1000 sản phẩm.",
+  //   } as Localized,
+  //   description: {
+  //     en: "Built at Xtech. Migrated a legacy CodeIgniter 3 CMS to Laravel, cutting page load from 1600ms to under 200ms (8× faster).",
+  //     vi: "Phát triển tại Xtech. Chuyển CMS CodeIgniter 3 cũ sang Laravel, giảm thời gian tải trang từ 1600ms xuống dưới 200ms (nhanh gấp 8 lần).",
+  //   } as Localized,
+  //   tags: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
+  //   href: "https://myaga.vn/",
+  //   cover: "/media/my-aga/cover.webp",
+  //   gallery: [
+  //     { type: "image", src: "/media/my-aga/cover.webp", caption: { en: "Home page", vi: "Trang chủ" } },
+  //     { type: "image", src: "/media/my-aga/products.webp", caption: { en: "Catalog of 495 products with categories and sorting", vi: "Danh mục 495 sản phẩm với phân loại và sắp xếp" } },
+  //     { type: "image", src: "/media/my-aga/category.webp", caption: { en: "Category page with prices and wishlist", vi: "Trang danh mục với giá và danh sách yêu thích" } },
+  //     { type: "image", src: "/media/my-aga/english.webp", caption: { en: "English version of the site", vi: "Phiên bản tiếng Anh" } },
+  //   ] as Media[],
+  // },
+  // {
+  //   slug: "the-mira",
+  //   /** Client work: shown with title, text and live link only — no screenshots or stack. */
+  //   client: true,
+  //   title: "The Mira",
+  //   year: "2025",
+  //   summary: {
+  //     en: "A multilingual hotel booking system.",
+  //     vi: "Hệ thống đặt phòng khách sạn đa ngôn ngữ.",
+  //   } as Localized,
+  //   description: {
+  //     en: "Built at Xtech. A multilingual booking service for managing rooms, promotions and hotel content.",
+  //     vi: "Phát triển tại Xtech. Dịch vụ đặt phòng đa ngôn ngữ để quản lý phòng, khuyến mãi và nội dung khách sạn.",
+  //   } as Localized,
+  //   tags: ["Laravel", "PHP", "MySQL", "Bootstrap", "jQuery"],
+  //   href: "https://themirahotel.com.vn/",
+  //   cover: "/media/the-mira/cover.webp",
+  //   gallery: [
+  //     { type: "image", src: "/media/the-mira/cover.webp", caption: { en: "Home page", vi: "Trang chủ" } },
+  //     { type: "image", src: "/media/the-mira/rooms.webp", caption: { en: "Room types with prices and details", vi: "Các loại phòng với giá và thông tin chi tiết" } },
+  //     { type: "image", src: "/media/the-mira/room.webp", caption: { en: "Room detail with video tour and amenities", vi: "Chi tiết phòng với video và tiện nghi" } },
+  //     { type: "image", src: "/media/the-mira/services.webp", caption: { en: "Services and facilities", vi: "Dịch vụ và tiện ích" } },
+  //     { type: "image", src: "/media/the-mira/offers.webp", caption: { en: "Promotions page", vi: "Trang ưu đãi" } },
+  //   ] as Media[],
+  // },
+  // {
+  //   slug: "bk-hub",
+  //   title: "BK HUB",
+  //   year: "2026",
+  //   summary: {
+  //     en: "RFID sample warehouse for a livestream studio.",
+  //     vi: "Kho mẫu RFID cho studio livestream.",
+  //   } as Localized,
+  //   description: {
+  //     en: "Every brand sample gets a UHF RFID tag and QR code, so the team knows where it is, who has it, and whether each brand got its showing on live. Requests, loans with due dates, a no-account borrower page with e-signature, and an Android handheld app that counts a shelf in one sweep and logs scans through a BullMQ queue.",
+  //     vi: "Mỗi mẫu của nhãn hàng có thẻ RFID UHF và mã QR, giúp đội ngũ biết mẫu đang ở đâu, ai đang giữ và nhãn hàng đã được lên live hay chưa. Gồm yêu cầu mẫu, cho mượn có hạn trả, trang người mượn không cần tài khoản với chữ ký điện tử, và ứng dụng Android cho máy quét cầm tay kiểm kê cả kệ trong một lần quét, ghi nhận qua hàng đợi BullMQ.",
+  //   } as Localized,
+  //   tags: [] as string[], // client project: stack not shown
+  //   href: "",
+  //   ...coverOnly("bk-hub"), // real screenshots are client data: kept in .work/bk-hub, not published
+  // },
   {
-    slug: "ttr-pay",
-    title: "TTR Pay",
-    year: "2025",
-    summary: {
-      en: "A scalable banking platform processing thousands of transactions daily.",
-      vi: "Nền tảng ngân hàng mở rộng tốt, xử lý hàng nghìn giao dịch mỗi ngày.",
-    } as Localized,
-    description: {
-      en: "Built at TTR IT VN. GitLab CI/CD for testing and deployment, 60% faster dashboards from optimised SQL, Telegram alerts for real-time error detection, and a KYC/KYB onboarding split into simple steps.",
-      vi: "Phát triển tại TTR IT VN. CI/CD với GitLab cho kiểm thử và triển khai, dashboard nhanh hơn 60% nhờ tối ưu SQL, cảnh báo lỗi thời gian thực qua Telegram và quy trình KYC/KYB được chia thành các bước đơn giản.",
-    } as Localized,
-    tags: ["NestJS", "PostgreSQL", "Redis", "Next.js", "Tailwind CSS", "Docker"],
-    href: "",
-    ...coverOnly("ttr-pay"),
-  },
-  {
-    slug: "my-aga",
-    title: "My AGA",
-    year: "2025",
-    summary: {
-      en: "A fast, SEO-friendly corporate platform managing 1000+ products.",
-      vi: "Nền tảng doanh nghiệp nhanh, chuẩn SEO, quản lý hơn 1000 sản phẩm.",
-    } as Localized,
-    description: {
-      en: "Built at Xtech. Migrated a legacy CodeIgniter 3 CMS to Laravel, cutting page load from 1600ms to under 200ms (8× faster).",
-      vi: "Phát triển tại Xtech. Chuyển CMS CodeIgniter 3 cũ sang Laravel, giảm thời gian tải trang từ 1600ms xuống dưới 200ms (nhanh gấp 8 lần).",
-    } as Localized,
-    tags: ["Laravel", "PHP", "MySQL"],
-    href: "",
-    ...coverOnly("my-aga"),
-  },
-  {
-    slug: "the-mira",
-    title: "The Mira",
-    year: "2025",
-    summary: {
-      en: "A multilingual hotel booking system.",
-      vi: "Hệ thống đặt phòng khách sạn đa ngôn ngữ.",
-    } as Localized,
-    description: {
-      en: "Built at Xtech. A multilingual booking service for managing rooms, promotions and hotel content.",
-      vi: "Phát triển tại Xtech. Dịch vụ đặt phòng đa ngôn ngữ để quản lý phòng, khuyến mãi và nội dung khách sạn.",
-    } as Localized,
-    tags: ["Laravel", "PHP", "MySQL"],
-    href: "",
-    ...coverOnly("the-mira"),
-  },
-  {
-    slug: "bk-hub",
-    title: "BK HUB",
+    slug: "job-crawler",
+    title: "Job Crawler",
     year: "2026",
     summary: {
-      en: "RFID sample warehouse for a livestream studio.",
-      vi: "Kho mẫu RFID cho studio livestream.",
+      en: "Crawls job boards and makes posts searchable, with CV matching.",
+      vi: "Thu thập tin tuyển dụng, tìm kiếm thông minh và so khớp CV.",
     } as Localized,
     description: {
-      en: "Every brand sample gets a UHF RFID tag and QR code, so the team knows where it is, who has it, and whether each brand got its showing on live. Requests, loans with due dates, a no-account borrower page with e-signature, and an Android handheld app that counts a shelf in one sweep and logs scans through a BullMQ queue.",
-      vi: "Mỗi mẫu của nhãn hàng có thẻ RFID UHF và mã QR, giúp đội ngũ biết mẫu đang ở đâu, ai đang giữ và nhãn hàng đã được lên live hay chưa. Gồm yêu cầu mẫu, cho mượn có hạn trả, trang người mượn không cần tài khoản với chữ ký điện tử, và ứng dụng Android cho máy quét cầm tay kiểm kê cả kệ trong một lần quét, ghi nhận qua hàng đợi BullMQ.",
+      en: "A FastAPI service whose RabbitMQ workers crawl job boards politely — robots.txt, per-host rate limits — and extract schema.org JobPosting data instead of brittle page scraping. Posts are normalized for Vietnam (salaries like “15–25 triệu” or “Thỏa thuận”, cities, skill aliases), stored in PostgreSQL and indexed in OpenSearch with accent-insensitive search (“ky su” finds “kỹ sư”), facets and a “match my CV” ranking from pasted text or a PDF. React front end with TanStack Router and Query, filters kept in the URL.",
+      vi: "Dịch vụ FastAPI với các worker RabbitMQ thu thập tin tuyển dụng một cách lịch sự — tuân thủ robots.txt, giới hạn tốc độ theo từng trang — và đọc dữ liệu schema.org JobPosting thay vì bóc tách HTML dễ vỡ. Tin được chuẩn hoá cho Việt Nam (lương như “15–25 triệu”, “Thỏa thuận”, thành phố, tên kỹ năng), lưu trong PostgreSQL và đánh chỉ mục OpenSearch với tìm kiếm không dấu (“ky su” tìm ra “kỹ sư”), bộ lọc và so khớp CV từ văn bản hoặc PDF. Giao diện React với TanStack Router và Query, bộ lọc lưu trên URL.",
     } as Localized,
-    tags: ["Bun", "Elysia", "Prisma", "PostgreSQL", "Redis", "React", "TanStack", "shadcn/ui", "Java", "Android"],
+    tags: ["Python", "FastAPI", "RabbitMQ", "OpenSearch", "PostgreSQL", "React", "TanStack", "Tailwind CSS", "Docker"],
+    href: "https://github.com/haohuynhwork/job-crawler",
+    cover: "/media/job-crawler/cover.webp",
+    gallery: [
+      { type: "image", src: "/media/job-crawler/search.webp", caption: { en: "Accent-insensitive search: “ky su” finds “kỹ sư”", vi: "Tìm kiếm không dấu: “ky su” tìm ra “kỹ sư”" } },
+      { type: "image", src: "/media/job-crawler/filters.webp", caption: { en: "Skill, city and salary filters with live counts", vi: "Lọc theo kỹ năng, thành phố và mức lương" } },
+      { type: "image", src: "/media/job-crawler/match.webp", caption: { en: "Match my CV: ranked jobs, matched and missing skills", vi: "So khớp CV: xếp hạng việc làm, kỹ năng có và còn thiếu" } },
+      { type: "image", src: "/media/job-crawler/sources.webp", caption: { en: "Crawl runs with live progress", vi: "Theo dõi tiến trình thu thập trực tiếp" } },
+    ] satisfies Media[],
+  },
+  {
+    slug: "bank-lab",
+    title: "Core Banking",
+    year: "2026",
+    summary: {
+      en: "A core banking API on a double-entry ledger, with a web app and back office.",
+      vi: "API ngân hàng lõi trên sổ cái kép, kèm ứng dụng web và trang back office.",
+    } as Localized,
+    description: {
+      en: "Accounts, transfers, holds, daily limits, interest and reversals on a double-entry ledger where money is stored as integer minor units. The database enforces balanced, append-only entries; transfers are idempotent and lock accounts in a fixed order to avoid deadlocks. Admin actions use maker-checker approval and land in an audit log. Partners get test and live API keys, a sandbox on a separate database, signed webhooks with retries, and a generated TypeScript SDK.",
+      vi: "Tài khoản, chuyển tiền, tạm giữ, hạn mức ngày, lãi suất và đảo giao dịch trên sổ cái kép, tiền lưu dưới dạng số nguyên. Cơ sở dữ liệu đảm bảo bút toán luôn cân và chỉ được ghi thêm; chuyển tiền có idempotency và khóa tài khoản theo thứ tự cố định để tránh deadlock. Thao tác quản trị cần người thứ hai duyệt (maker-checker) và được ghi vào nhật ký kiểm toán. Đối tác có API key test/live, môi trường sandbox trên cơ sở dữ liệu riêng, webhook có chữ ký và tự thử lại, cùng SDK TypeScript sinh tự động.",
+    } as Localized,
+    tags: ["Java", "Spring Boot", "PostgreSQL", "React", "TanStack", "Tailwind CSS", "Docker"],
     href: "",
-    ...coverOnly("bk-hub"),
+    cover: "/media/bank-lab/account.webp",
+    gallery: [
+      { type: "image", src: "/media/bank-lab/account.webp", caption: { en: "Account with a pending hold and transaction history", vi: "Tài khoản với khoản tạm giữ và lịch sử giao dịch" } },
+      { type: "image", src: "/media/bank-lab/accounts.webp", caption: { en: "Checking and savings accounts, send money or authorize only", vi: "Tài khoản thanh toán và tiết kiệm, chuyển tiền hoặc chỉ tạm giữ" } },
+      { type: "image", src: "/media/bank-lab/back-office.webp", caption: { en: "Back office: maker-checker adjustments, freezes, reversals", vi: "Back office: điều chỉnh cần duyệt, phong tỏa, đảo giao dịch" } },
+      { type: "image", src: "/media/bank-lab/api-docs.webp", caption: { en: "API docs with guides and curl examples", vi: "Tài liệu API với hướng dẫn và ví dụ curl" } },
+    ] as Media[],
   },
   {
     slug: "livestream-platform",
@@ -205,7 +219,12 @@ export const projects = [
     } as Localized,
     tags: ["Go", "Gin", "React", "TanStack", "PostgreSQL", "Valkey", "Kafka", "RabbitMQ", "OpenSearch", "LiveKit", "WebRTC", "FFmpeg", "Docker"],
     href: "https://github.com/haohuynhwork/livestream-lab",
-    ...coverOnly("livestream-platform"),
+    cover: "/media/livestream-platform/live.webp",
+    gallery: [
+      { type: "image", src: "/media/livestream-platform/live.webp", caption: { en: "Going live with stream chat", vi: "Phát trực tiếp kèm khung chat" } },
+      { type: "image", src: "/media/livestream-platform/group-chat.webp", caption: { en: "Group chat in real time", vi: "Chat nhóm theo thời gian thực" } },
+      { type: "image", src: "/media/livestream-platform/direct-message.webp", caption: { en: "Direct messages with voice and video call buttons", vi: "Tin nhắn riêng với nút gọi thoại và video" } },
+    ] as Media[],
   },
   {
     slug: "glass-color-picker",
@@ -221,11 +240,11 @@ export const projects = [
     } as Localized,
     tags: ["C++", "Qt", "CMake", "KDE Plasma", "Wayland", "Linux"],
     href: "https://github.com/haohuynhwork/glass-color-picker",
-    cover: "/projects/glass-color-picker/cover.webp",
+    cover: "/media/glass-color-picker/cover.webp",
     gallery: [
-      { type: "video", src: "/projects/glass-color-picker/demo.mp4", poster: "/projects/glass-color-picker/poster.webp", caption: { en: "Pick a colour: the lens follows the cursor, F switches format, click copies", vi: "Lấy màu: kính lúp theo con trỏ, phím F đổi định dạng, nhấp để sao chép" } },
-      { type: "image", src: "/projects/glass-color-picker/cover.webp", caption: { en: "Zoomed pixels with the exact centre pixel and its value", vi: "Phóng to từng pixel, đánh dấu pixel trung tâm và giá trị màu" } },
-      { type: "image", src: "/projects/glass-color-picker/screen-3.webp", caption: { en: "Plasma widget with the colour history, dark theme", vi: "Widget Plasma với lịch sử màu, giao diện tối" } },
+      { type: "video", src: "/media/glass-color-picker/demo.mp4", poster: "/media/glass-color-picker/poster.webp", caption: { en: "Pick a colour: the lens follows the cursor, F switches format, click copies", vi: "Lấy màu: kính lúp theo con trỏ, phím F đổi định dạng, nhấp để sao chép" } },
+      { type: "image", src: "/media/glass-color-picker/cover.webp", caption: { en: "Zoomed pixels with the exact centre pixel and its value", vi: "Phóng to từng pixel, đánh dấu pixel trung tâm và giá trị màu" } },
+      { type: "image", src: "/media/glass-color-picker/screen-3.webp", caption: { en: "Plasma widget with the colour history, dark theme", vi: "Widget Plasma với lịch sử màu, giao diện tối" } },
     ] satisfies Media[],
   },
   {
@@ -251,40 +270,35 @@ export const projects = [
     ] satisfies { title: Localized; text: Localized }[],
     tags: ["C++", "Qt", "CMake", "Wayland", "Linux"],
     href: "https://github.com/haohuynhwork/fcitx5-unikey-direct",
-    cover: "/projects/fcitx5-unikey-direct/cover.webp",
+    cover: "/media/fcitx5-unikey-direct/cover.webp",
     gallery: [
-      { type: "video", src: "/projects/fcitx5-unikey-direct/restore/demo.mp4", poster: "/projects/fcitx5-unikey-direct/restore/poster.webp", caption: { en: "Type “ban hoc ban hoc” fast, then go back with clicks and arrow keys to add the tones: bàn học (desk), bạn học (classmate)", vi: "Gõ nhanh “ban hoc ban hoc”, rồi quay lại bằng chuột và phím mũi tên để thêm dấu: bàn học, bạn học" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/demo.mp4", poster: "/projects/fcitx5-unikey-direct/poster.webp", caption: { en: "Typing “Tiếng Việt gõ thẳng”: Unikey underlines the word, Unikey Direct types it straight in", vi: "Gõ “Tiếng Việt gõ thẳng”: Unikey gạch chân từ đang gõ, Unikey Direct gõ thẳng vào ứng dụng" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/vscode-before.mp4", poster: "/projects/fcitx5-unikey-direct/vscode-before-poster.webp", caption: { en: "VS Code with stock Unikey: the word stays underlined as preedit, so suggestions don't appear", vi: "VS Code với Unikey gốc: từ còn gạch chân dạng preedit nên không hiện gợi ý" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/vscode-after.mp4", poster: "/projects/fcitx5-unikey-direct/vscode-after-poster.webp", caption: { en: "VS Code with Unikey Direct: text goes straight in and suggestions work", vi: "VS Code với Unikey Direct: chữ vào thẳng và gợi ý hoạt động" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/terminal-before.mp4", poster: "/projects/fcitx5-unikey-direct/terminal-before-poster.webp", caption: { en: "Terminal with stock Unikey: “á” falls back to “a”", vi: "Terminal với Unikey gốc: “á” bị trả về “a”" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/terminal-after.mp4", poster: "/projects/fcitx5-unikey-direct/terminal-after-poster.webp", caption: { en: "Terminal with Unikey Direct: “á” stays", vi: "Terminal với Unikey Direct: “á” được giữ nguyên" } },
-      { type: "image", src: "/projects/fcitx5-unikey-direct/cover.webp", caption: { en: "Per-app input mode, picked with Ctrl+~", vi: "Chế độ gõ riêng cho từng ứng dụng, chọn bằng Ctrl+~" } },
-      { type: "image", src: "/projects/fcitx5-unikey-direct/restore/screen-3.webp", caption: { en: "Same letters, two meanings: bàn học and bạn học, dark theme", vi: "Cùng chữ cái, hai nghĩa: bàn học và bạn học, giao diện tối" } },
-      { type: "image", src: "/projects/fcitx5-unikey-direct/screen-3.webp", caption: { en: "Dark theme", vi: "Giao diện tối" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/restore/demo.mp4", poster: "/media/fcitx5-unikey-direct/restore/poster.webp", caption: { en: "Type “ban hoc ban hoc” fast, then go back with clicks and arrow keys to add the tones: bàn học (desk), bạn học (classmate)", vi: "Gõ nhanh “ban hoc ban hoc”, rồi quay lại bằng chuột và phím mũi tên để thêm dấu: bàn học, bạn học" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/demo.mp4", poster: "/media/fcitx5-unikey-direct/poster.webp", caption: { en: "Typing “Tiếng Việt gõ thẳng”: Unikey underlines the word, Unikey Direct types it straight in", vi: "Gõ “Tiếng Việt gõ thẳng”: Unikey gạch chân từ đang gõ, Unikey Direct gõ thẳng vào ứng dụng" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/vscode-before.mp4", poster: "/media/fcitx5-unikey-direct/vscode-before-poster.webp", caption: { en: "VS Code with stock Unikey: the word stays underlined as preedit, so suggestions don't appear", vi: "VS Code với Unikey gốc: từ còn gạch chân dạng preedit nên không hiện gợi ý" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/vscode-after.mp4", poster: "/media/fcitx5-unikey-direct/vscode-after-poster.webp", caption: { en: "VS Code with Unikey Direct: text goes straight in and suggestions work", vi: "VS Code với Unikey Direct: chữ vào thẳng và gợi ý hoạt động" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/terminal-before.mp4", poster: "/media/fcitx5-unikey-direct/terminal-before-poster.webp", caption: { en: "Terminal with stock Unikey: “á” falls back to “a”", vi: "Terminal với Unikey gốc: “á” bị trả về “a”" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/terminal-after.mp4", poster: "/media/fcitx5-unikey-direct/terminal-after-poster.webp", caption: { en: "Terminal with Unikey Direct: “á” stays", vi: "Terminal với Unikey Direct: “á” được giữ nguyên" } },
+      { type: "image", src: "/media/fcitx5-unikey-direct/cover.webp", caption: { en: "Per-app input mode, picked with Ctrl+~", vi: "Chế độ gõ riêng cho từng ứng dụng, chọn bằng Ctrl+~" } },
+      { type: "image", src: "/media/fcitx5-unikey-direct/restore/screen-3.webp", caption: { en: "Same letters, two meanings: bàn học and bạn học, dark theme", vi: "Cùng chữ cái, hai nghĩa: bàn học và bạn học, giao diện tối" } },
+      { type: "image", src: "/media/fcitx5-unikey-direct/screen-3.webp", caption: { en: "Dark theme", vi: "Giao diện tối" } },
     ] satisfies Media[],
   },
   {
-    slug: "job-crawler",
-    title: "Job Crawler",
+    slug: "subnet",
+    title: "Subnet",
     year: "2026",
     summary: {
-      en: "Crawls job boards and makes posts searchable, with CV matching.",
-      vi: "Thu thập tin tuyển dụng, tìm kiếm thông minh và so khớp CV.",
+      en: "An IPv4 subnet calculator in Rust, running in the browser via WebAssembly.",
+      vi: "Công cụ chia mạng con IPv4 viết bằng Rust, chạy trên trình duyệt qua WebAssembly.",
     } as Localized,
     description: {
-      en: "A FastAPI service whose RabbitMQ workers crawl job boards politely — robots.txt, per-host rate limits — and extract schema.org JobPosting data instead of brittle page scraping. Posts are normalized for Vietnam (salaries like “15–25 triệu” or “Thỏa thuận”, cities, skill aliases), stored in PostgreSQL and indexed in OpenSearch with accent-insensitive search (“ky su” finds “kỹ sư”), facets and a “match my CV” ranking from pasted text or a PDF. React front end with TanStack Router and Query, filters kept in the URL.",
-      vi: "Dịch vụ FastAPI với các worker RabbitMQ thu thập tin tuyển dụng một cách lịch sự — tuân thủ robots.txt, giới hạn tốc độ theo từng trang — và đọc dữ liệu schema.org JobPosting thay vì bóc tách HTML dễ vỡ. Tin được chuẩn hoá cho Việt Nam (lương như “15–25 triệu”, “Thỏa thuận”, thành phố, tên kỹ năng), lưu trong PostgreSQL và đánh chỉ mục OpenSearch với tìm kiếm không dấu (“ky su” tìm ra “kỹ sư”), bộ lọc và so khớp CV từ văn bản hoặc PDF. Giao diện React với TanStack Router và Query, bộ lọc lưu trên URL.",
+      en: "A Rust library, CLI and WebAssembly module for subnetting: network details, fixed-length splits by subnet or host count, VLSM allocation, route summarization and overlap checks. The bit math is hand-written and unit-tested, and the same core powers the live calculator on this site.",
+      vi: "Thư viện Rust, công cụ dòng lệnh và module WebAssembly để chia mạng: thông tin mạng, chia đều theo số mạng hoặc số host, cấp phát VLSM, gộp tuyến và kiểm tra chồng lấn. Phép tính bit được tự viết và kiểm thử, và cùng lõi đó chạy công cụ trực tiếp trên trang này.",
     } as Localized,
-    tags: ["Python", "FastAPI", "RabbitMQ", "OpenSearch", "PostgreSQL", "React", "TanStack", "Tailwind CSS", "Docker"],
-    href: "https://github.com/haohuynhwork/job-crawler",
-    cover: "/projects/job-crawler/cover.webp",
-    gallery: [
-      { type: "image", src: "/projects/job-crawler/search.webp", caption: { en: "Accent-insensitive search: “ky su” finds “kỹ sư”", vi: "Tìm kiếm không dấu: “ky su” tìm ra “kỹ sư”" } },
-      { type: "image", src: "/projects/job-crawler/filters.webp", caption: { en: "Skill, city and salary filters with live counts", vi: "Lọc theo kỹ năng, thành phố và mức lương" } },
-      { type: "image", src: "/projects/job-crawler/match.webp", caption: { en: "Match my CV: ranked jobs, matched and missing skills", vi: "So khớp CV: xếp hạng việc làm, kỹ năng có và còn thiếu" } },
-      { type: "image", src: "/projects/job-crawler/sources.webp", caption: { en: "Crawl runs with live progress", vi: "Theo dõi tiến trình thu thập trực tiếp" } },
-    ] satisfies Media[],
+    tags: ["Rust", "WebAssembly", "React", "TypeScript"],
+    href: "https://github.com/",
+    demo: "/subnet",
+    ...coverOnly("subnet"),
   },
 ];
 

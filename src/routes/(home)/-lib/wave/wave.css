@@ -1,0 +1,8 @@
+/* ---- Wave background (WebGL, wave.tsx) ---- */
+.wave-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* No WebGL: a still CSS ribbon in the same colors */
+.wave-canvas[data-fallback] {
+  background: linear-gradient(125deg, transparent 42%, #f7c6a3 50%, #f3ac53 60%, #d4621a 72%, #f4776a 84%, #e0457b);
+  mask-image: linear-gradient(to top, transparent, #000 45%);
+}
+.dark .wave-canvas[data-fallback] { opacity: 0.55; }

@@ -12,7 +12,7 @@ function Projects() {
     <div className="mx-auto max-w-5xl px-4 py-16">
       <h1 className="mb-10 font-serif text-4xl sm:text-6xl">{t.projects.title}</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => <Reveal key={p.slug} delay={(i % 3) * 100} className="h-full"><ProjectCard project={p} /></Reveal>)}
+        {projects.map((p, i) => <Reveal key={p.slug} delay={(i % 3) * 100} className="h-full"><ProjectCard project={p} priority={i < 3} /></Reveal>)}
       </div>
     </div>
   );
