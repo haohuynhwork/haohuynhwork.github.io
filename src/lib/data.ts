@@ -3,23 +3,23 @@
 // Text shown to visitors has an English (en) and Vietnamese (vi) version.
 import type { Localized } from "@/lib/i18n";
 
-/** A slide in a project's gallery. Files live in public/projects/<slug>/. */
+/** A slide in a project's gallery. Files live in public/media/<slug>/. */
 export type Media =
   | { type: "video"; src: string; poster: string; caption: Localized }
   | { type: "image"; src: string; caption: Localized };
 
 const media = (slug: string, captions: [Localized, Localized, Localized]): { cover: string; gallery: Media[] } => ({
-  cover: `/projects/${slug}/cover.webp`,
+  cover: `/media/${slug}/cover.webp`,
   gallery: [
-    { type: "video", src: `/projects/${slug}/demo.mp4`, poster: `/projects/${slug}/poster.webp`, caption: captions[0] },
-    { type: "image", src: `/projects/${slug}/cover.webp`, caption: captions[1] },
-    { type: "image", src: `/projects/${slug}/screen-1.webp`, caption: { en: "In progress", vi: "Đang thao tác" } },
-    { type: "image", src: `/projects/${slug}/screen-2.webp`, caption: captions[2] },
+    { type: "video", src: `/media/${slug}/demo.mp4`, poster: `/media/${slug}/poster.webp`, caption: captions[0] },
+    { type: "image", src: `/media/${slug}/cover.webp`, caption: captions[1] },
+    { type: "image", src: `/media/${slug}/screen-1.webp`, caption: { en: "In progress", vi: "Đang thao tác" } },
+    { type: "image", src: `/media/${slug}/screen-2.webp`, caption: captions[2] },
   ],
 });
 
 /** For projects without screenshots yet: a generated cover and no gallery. */
-const coverOnly = (slug: string): { cover: string; gallery: Media[] } => ({ cover: `/projects/${slug}/cover.svg`, gallery: [] });
+const coverOnly = (slug: string): { cover: string; gallery: Media[] } => ({ cover: `/media/${slug}/cover.svg`, gallery: [] });
 
 export const profile = {
   role: { en: "Full-stack Engineer", vi: "Kỹ sư Full-stack" } as Localized,
@@ -221,11 +221,11 @@ export const projects = [
     } as Localized,
     tags: ["C++", "Qt", "CMake", "KDE Plasma", "Wayland", "Linux"],
     href: "https://github.com/haohuynhwork/glass-color-picker",
-    cover: "/projects/glass-color-picker/cover.webp",
+    cover: "/media/glass-color-picker/cover.webp",
     gallery: [
-      { type: "video", src: "/projects/glass-color-picker/demo.mp4", poster: "/projects/glass-color-picker/poster.webp", caption: { en: "Pick a colour: the lens follows the cursor, F switches format, click copies", vi: "Lấy màu: kính lúp theo con trỏ, phím F đổi định dạng, nhấp để sao chép" } },
-      { type: "image", src: "/projects/glass-color-picker/cover.webp", caption: { en: "Zoomed pixels with the exact centre pixel and its value", vi: "Phóng to từng pixel, đánh dấu pixel trung tâm và giá trị màu" } },
-      { type: "image", src: "/projects/glass-color-picker/screen-3.webp", caption: { en: "Plasma widget with the colour history, dark theme", vi: "Widget Plasma với lịch sử màu, giao diện tối" } },
+      { type: "video", src: "/media/glass-color-picker/demo.mp4", poster: "/media/glass-color-picker/poster.webp", caption: { en: "Pick a colour: the lens follows the cursor, F switches format, click copies", vi: "Lấy màu: kính lúp theo con trỏ, phím F đổi định dạng, nhấp để sao chép" } },
+      { type: "image", src: "/media/glass-color-picker/cover.webp", caption: { en: "Zoomed pixels with the exact centre pixel and its value", vi: "Phóng to từng pixel, đánh dấu pixel trung tâm và giá trị màu" } },
+      { type: "image", src: "/media/glass-color-picker/screen-3.webp", caption: { en: "Plasma widget with the colour history, dark theme", vi: "Widget Plasma với lịch sử màu, giao diện tối" } },
     ] satisfies Media[],
   },
   {
@@ -251,17 +251,17 @@ export const projects = [
     ] satisfies { title: Localized; text: Localized }[],
     tags: ["C++", "Qt", "CMake", "Wayland", "Linux"],
     href: "https://github.com/haohuynhwork/fcitx5-unikey-direct",
-    cover: "/projects/fcitx5-unikey-direct/cover.webp",
+    cover: "/media/fcitx5-unikey-direct/cover.webp",
     gallery: [
-      { type: "video", src: "/projects/fcitx5-unikey-direct/restore/demo.mp4", poster: "/projects/fcitx5-unikey-direct/restore/poster.webp", caption: { en: "Type “ban hoc ban hoc” fast, then go back with clicks and arrow keys to add the tones: bàn học (desk), bạn học (classmate)", vi: "Gõ nhanh “ban hoc ban hoc”, rồi quay lại bằng chuột và phím mũi tên để thêm dấu: bàn học, bạn học" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/demo.mp4", poster: "/projects/fcitx5-unikey-direct/poster.webp", caption: { en: "Typing “Tiếng Việt gõ thẳng”: Unikey underlines the word, Unikey Direct types it straight in", vi: "Gõ “Tiếng Việt gõ thẳng”: Unikey gạch chân từ đang gõ, Unikey Direct gõ thẳng vào ứng dụng" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/vscode-before.mp4", poster: "/projects/fcitx5-unikey-direct/vscode-before-poster.webp", caption: { en: "VS Code with stock Unikey: the word stays underlined as preedit, so suggestions don't appear", vi: "VS Code với Unikey gốc: từ còn gạch chân dạng preedit nên không hiện gợi ý" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/vscode-after.mp4", poster: "/projects/fcitx5-unikey-direct/vscode-after-poster.webp", caption: { en: "VS Code with Unikey Direct: text goes straight in and suggestions work", vi: "VS Code với Unikey Direct: chữ vào thẳng và gợi ý hoạt động" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/terminal-before.mp4", poster: "/projects/fcitx5-unikey-direct/terminal-before-poster.webp", caption: { en: "Terminal with stock Unikey: “á” falls back to “a”", vi: "Terminal với Unikey gốc: “á” bị trả về “a”" } },
-      { type: "video", src: "/projects/fcitx5-unikey-direct/terminal-after.mp4", poster: "/projects/fcitx5-unikey-direct/terminal-after-poster.webp", caption: { en: "Terminal with Unikey Direct: “á” stays", vi: "Terminal với Unikey Direct: “á” được giữ nguyên" } },
-      { type: "image", src: "/projects/fcitx5-unikey-direct/cover.webp", caption: { en: "Per-app input mode, picked with Ctrl+~", vi: "Chế độ gõ riêng cho từng ứng dụng, chọn bằng Ctrl+~" } },
-      { type: "image", src: "/projects/fcitx5-unikey-direct/restore/screen-3.webp", caption: { en: "Same letters, two meanings: bàn học and bạn học, dark theme", vi: "Cùng chữ cái, hai nghĩa: bàn học và bạn học, giao diện tối" } },
-      { type: "image", src: "/projects/fcitx5-unikey-direct/screen-3.webp", caption: { en: "Dark theme", vi: "Giao diện tối" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/restore/demo.mp4", poster: "/media/fcitx5-unikey-direct/restore/poster.webp", caption: { en: "Type “ban hoc ban hoc” fast, then go back with clicks and arrow keys to add the tones: bàn học (desk), bạn học (classmate)", vi: "Gõ nhanh “ban hoc ban hoc”, rồi quay lại bằng chuột và phím mũi tên để thêm dấu: bàn học, bạn học" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/demo.mp4", poster: "/media/fcitx5-unikey-direct/poster.webp", caption: { en: "Typing “Tiếng Việt gõ thẳng”: Unikey underlines the word, Unikey Direct types it straight in", vi: "Gõ “Tiếng Việt gõ thẳng”: Unikey gạch chân từ đang gõ, Unikey Direct gõ thẳng vào ứng dụng" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/vscode-before.mp4", poster: "/media/fcitx5-unikey-direct/vscode-before-poster.webp", caption: { en: "VS Code with stock Unikey: the word stays underlined as preedit, so suggestions don't appear", vi: "VS Code với Unikey gốc: từ còn gạch chân dạng preedit nên không hiện gợi ý" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/vscode-after.mp4", poster: "/media/fcitx5-unikey-direct/vscode-after-poster.webp", caption: { en: "VS Code with Unikey Direct: text goes straight in and suggestions work", vi: "VS Code với Unikey Direct: chữ vào thẳng và gợi ý hoạt động" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/terminal-before.mp4", poster: "/media/fcitx5-unikey-direct/terminal-before-poster.webp", caption: { en: "Terminal with stock Unikey: “á” falls back to “a”", vi: "Terminal với Unikey gốc: “á” bị trả về “a”" } },
+      { type: "video", src: "/media/fcitx5-unikey-direct/terminal-after.mp4", poster: "/media/fcitx5-unikey-direct/terminal-after-poster.webp", caption: { en: "Terminal with Unikey Direct: “á” stays", vi: "Terminal với Unikey Direct: “á” được giữ nguyên" } },
+      { type: "image", src: "/media/fcitx5-unikey-direct/cover.webp", caption: { en: "Per-app input mode, picked with Ctrl+~", vi: "Chế độ gõ riêng cho từng ứng dụng, chọn bằng Ctrl+~" } },
+      { type: "image", src: "/media/fcitx5-unikey-direct/restore/screen-3.webp", caption: { en: "Same letters, two meanings: bàn học and bạn học, dark theme", vi: "Cùng chữ cái, hai nghĩa: bàn học và bạn học, giao diện tối" } },
+      { type: "image", src: "/media/fcitx5-unikey-direct/screen-3.webp", caption: { en: "Dark theme", vi: "Giao diện tối" } },
     ] satisfies Media[],
   },
   {
@@ -278,12 +278,12 @@ export const projects = [
     } as Localized,
     tags: ["Python", "FastAPI", "RabbitMQ", "OpenSearch", "PostgreSQL", "React", "TanStack", "Tailwind CSS", "Docker"],
     href: "https://github.com/haohuynhwork/job-crawler",
-    cover: "/projects/job-crawler/cover.webp",
+    cover: "/media/job-crawler/cover.webp",
     gallery: [
-      { type: "image", src: "/projects/job-crawler/search.webp", caption: { en: "Accent-insensitive search: “ky su” finds “kỹ sư”", vi: "Tìm kiếm không dấu: “ky su” tìm ra “kỹ sư”" } },
-      { type: "image", src: "/projects/job-crawler/filters.webp", caption: { en: "Skill, city and salary filters with live counts", vi: "Lọc theo kỹ năng, thành phố và mức lương" } },
-      { type: "image", src: "/projects/job-crawler/match.webp", caption: { en: "Match my CV: ranked jobs, matched and missing skills", vi: "So khớp CV: xếp hạng việc làm, kỹ năng có và còn thiếu" } },
-      { type: "image", src: "/projects/job-crawler/sources.webp", caption: { en: "Crawl runs with live progress", vi: "Theo dõi tiến trình thu thập trực tiếp" } },
+      { type: "image", src: "/media/job-crawler/search.webp", caption: { en: "Accent-insensitive search: “ky su” finds “kỹ sư”", vi: "Tìm kiếm không dấu: “ky su” tìm ra “kỹ sư”" } },
+      { type: "image", src: "/media/job-crawler/filters.webp", caption: { en: "Skill, city and salary filters with live counts", vi: "Lọc theo kỹ năng, thành phố và mức lương" } },
+      { type: "image", src: "/media/job-crawler/match.webp", caption: { en: "Match my CV: ranked jobs, matched and missing skills", vi: "So khớp CV: xếp hạng việc làm, kỹ năng có và còn thiếu" } },
+      { type: "image", src: "/media/job-crawler/sources.webp", caption: { en: "Crawl runs with live progress", vi: "Theo dõi tiến trình thu thập trực tiếp" } },
     ] satisfies Media[],
   },
 ];

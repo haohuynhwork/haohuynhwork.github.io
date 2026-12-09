@@ -38,7 +38,7 @@ lint: ## Lint with oxlint
 check: typecheck lint ## Type-check and lint
 
 ## --- Assets ---
-# Project mockups + demo videos in public/projects/<slug>/ (scripts/gen-media.py).
+# Project mockups + demo videos in public/media/<slug>/ (scripts/gen-media.py).
 # Uses the site's own fonts from node_modules so the mockups match the site.
 $(FONTS)/fonts.conf: | node_modules
 	@mkdir -p $(FONTS)/files $(FONTS)/cache
@@ -49,11 +49,11 @@ $(FONTS)/fonts.conf: | node_modules
 
 media: $(FONTS)/fonts.conf ## Regenerate project images + videos (python3, rsvg-convert, ffmpeg; ~3 min)
 	@mkdir -p $(CACHE)/media
-	python3 -I scripts/gen-media.py public/projects $(CACHE)/media $(abspath $(FONTS)/fonts.conf)
+	python3 -I scripts/gen-media.py public/media $(CACHE)/media $(abspath $(FONTS)/fonts.conf)
 
 media-preview: $(FONTS)/fonts.conf ## Render one quick still per project into .cache/media
 	@mkdir -p $(CACHE)/media
-	python3 -I scripts/gen-media.py public/projects $(CACHE)/media $(abspath $(FONTS)/fonts.conf) preview
+	python3 -I scripts/gen-media.py public/media $(CACHE)/media $(abspath $(FONTS)/fonts.conf) preview
 
 node_modules:
 	$(PNPM) install

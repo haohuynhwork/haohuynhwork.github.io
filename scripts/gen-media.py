@@ -1,7 +1,7 @@
 """Generate project mockup images + demo videos for the portfolio.
 
 Run via `make media` (needs python3, rsvg-convert and ffmpeg).
-Usage: gen-media.py <out: public/projects> <tmp dir> <fonts.conf> [preview]
+Usage: gen-media.py <out: public/media> <tmp dir> <fonts.conf> [preview]
 
 Each project has a scene(t, view) that returns SVG markup for a 1600x1000 frame.
 t in [0,1] drives the animation for the demo video; view picks a screen.
@@ -9,7 +9,7 @@ t in [0,1] drives the animation for the demo video; view picks a screen.
 import math, os, subprocess, sys, shutil
 
 W, H = 1600, 1000
-OUT = sys.argv[1]           # public/projects
+OUT = sys.argv[1]           # public/media
 TMP = sys.argv[2]           # scratch dir for frames
 ENV = dict(os.environ, FONTCONFIG_FILE=sys.argv[3])
 
