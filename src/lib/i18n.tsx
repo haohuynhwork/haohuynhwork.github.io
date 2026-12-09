@@ -12,9 +12,6 @@ const ui = {
   en: {
     nav: { work: "Work", about: "About", contact: "Contact", menu: "Menu" },
     theme: { label: "Theme", system: "Auto", light: "Light", dark: "Dark", change: "click to change" },
-    bg: { label: "Background", switch: "Switch background", mesh: "Mesh", conic: "Conic", grid: "Grid", sunset: "Sunset" },
-    style: { open: "Style: background, text gradient" },
-    grad: { label: "Text gradient", switch: "Switch text gradient", ember: "Ember", sunset: "Sunset glow", copper: "Copper", espresso: "Espresso", original: "Original" },
     lang: { switch: "Switch language" },
     hero: { viewWork: "View work", getInTouch: "Get in touch", greeting: "Hi, I’m" },
     home: {
@@ -48,9 +45,6 @@ const ui = {
   vi: {
     nav: { work: "Dự án", about: "Giới thiệu", contact: "Liên hệ", menu: "Menu" },
     theme: { label: "Giao diện", system: "Tự động", light: "Sáng", dark: "Tối", change: "bấm để đổi" },
-    bg: { label: "Nền", switch: "Đổi hình nền", mesh: "Lưới màu", conic: "Vòng xoáy", grid: "Ô lưới", sunset: "Hoàng hôn" },
-    style: { open: "Phong cách: nền, màu chữ" },
-    grad: { label: "Màu chữ chuyển sắc", switch: "Đổi màu chữ chuyển sắc", ember: "Than hồng", sunset: "Hoàng hôn", copper: "Đồng", espresso: "Cà phê", original: "Nguyên bản" },
     lang: { switch: "Đổi ngôn ngữ" },
     hero: { viewWork: "Xem dự án", getInTouch: "Liên hệ với tôi", greeting: "Xin chào, mình là" },
     home: {

@@ -1,37 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-export const BACKGROUNDS = ["mesh", "bg-conic", "bg-grid", "bg-sunset"] as const;
-export type Bg = (typeof BACKGROUNDS)[number];
-
-export function useBackground() {
-  const [bg, setBg] = useState<Bg>(() => {
-    try {
-      const v = localStorage.getItem("bg") as Bg | null;
-      return v && BACKGROUNDS.includes(v) ? v : "mesh";
-    } catch { return "mesh"; }
-  });
-  useEffect(() => { try { localStorage.setItem("bg", bg); } catch {} }, [bg]);
-  return { bg, setBg };
-}
-
-export const GRADIENTS = ["ember", "sunset", "copper", "espresso", "original"] as const;
-export type Grad = (typeof GRADIENTS)[number];
-
-export function useTextGradient() {
-  const [grad, setGrad] = useState<Grad>(() => {
-    try {
-      const v = localStorage.getItem("grad") as Grad | null;
-      return v && GRADIENTS.includes(v) ? v : "ember";
-    } catch { return "ember"; }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.grad = grad;
-    try { localStorage.setItem("grad", grad); } catch {}
-  }, [grad]);
-  return { grad, setGrad };
-}
-
 export type Theme = "system" | "light" | "dark";
 export const THEMES: Theme[] = ["system", "light", "dark"];
 
@@ -55,8 +24,8 @@ export function useTheme() {
   return { theme, setTheme };
 }
 
-export function Aurora({ variant = "mesh" }: { variant?: Bg }) {
-  return <div aria-hidden className={cn(variant, "pointer-events-none fixed inset-0 -z-10 overflow-hidden")} />;
+export function Aurora() {
+  return <div aria-hidden className={cn("bg-grid", "pointer-events-none fixed inset-0 -z-10 overflow-hidden")} />;
 }
 
 export function Reveal({ children, delay = 0, className }: { children: ReactNode; delay?: number; className?: string }) {

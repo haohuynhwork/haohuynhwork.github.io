@@ -161,39 +161,7 @@
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
 }
 
-/* Mesh gradient background (replaces aurora blobs) */
-@keyframes mesh {
-  0%   { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 50%; }
-  50%  { background-position: 30% 20%, 70% 30%, 80% 70%, 20% 80%, 40% 60%; }
-  100% { background-position: 10% 40%, 90% 10%, 60% 90%, 40% 70%, 60% 40%; }
-}
-.mesh {
-  background-color: var(--background);
-  background-image:
-    radial-gradient(at 0% 0%, color-mix(in oklab, var(--primary) 70%, transparent) 0, transparent 50%),
-    radial-gradient(at 100% 0%, color-mix(in oklab, #f7c6a3 80%, transparent) 0, transparent 50%),
-    radial-gradient(at 100% 100%, color-mix(in oklab, var(--secondary) 55%, transparent) 0, transparent 50%),
-    radial-gradient(at 0% 100%, color-mix(in oklab, #f4a7a0 70%, transparent) 0, transparent 50%),
-    radial-gradient(at 50% 50%, color-mix(in oklab, var(--accent) 80%, transparent) 0, transparent 60%);
-  background-size: 160% 160%;
-  animation: mesh 20s ease-in-out infinite alternate;
-}
-.dark .mesh { opacity: 0.32; filter: saturate(1.4); }
-@media (prefers-reduced-motion: reduce) { .mesh { animation: none; } }
-
-/* ---- Alternative backgrounds (switch via header button) ---- */
-@keyframes spin-slow { to { transform: translate(-50%, -50%) rotate(360deg); } }
-.bg-conic { background: var(--background); }
-.bg-conic::before {
-  content: ""; position: absolute; left: 50%; top: 18rem;
-  width: 70rem; height: 70rem; border-radius: 9999px;
-  transform: translate(-50%, -50%);
-  background: conic-gradient(from 0deg, var(--primary), #f4a7a0, var(--secondary), #f7c6a3, var(--primary));
-  filter: blur(110px); opacity: 0.55;
-  animation: spin-slow 30s linear infinite;
-}
-.dark .bg-conic::before { opacity: 0.22; }
-
+/* Page background: soft glow over a faint grid (src/components/fx.tsx Aurora) */
 .bg-grid {
   background-color: var(--background);
   background-image:
@@ -207,18 +175,6 @@
   background: radial-gradient(ellipse at center, transparent 30%, var(--background) 85%);
 }
 
-@keyframes band { 50% { background-position: 0% 100%; } }
-.bg-sunset {
-  background: linear-gradient(180deg, var(--background) 0%, #fde3bd 25%, var(--primary) 55%, var(--secondary) 80%, #6b2e12 100%);
-  background-size: 100% 200%;
-  animation: band 16s ease-in-out infinite;
-}
-.bg-sunset::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, transparent 0%, color-mix(in oklab, var(--background) 55%, transparent) 100%);
-}
-.dark .bg-sunset { opacity: 0.28; }
-@media (prefers-reduced-motion: reduce) { .bg-conic::before, .bg-sunset { animation: none; } }
 
 /* ---- Cursor set: Bibata Original Classic (GPL-3.0, see public/cursors/LICENSE.md) ----
    Every CSS cursor keyword (except auto/none) has a custom version:
@@ -428,25 +384,11 @@
 }
 .dark .bg-foreground ::selection { color: var(--primary-foreground); }
 
-/* ---- Text gradient presets (picked with the header button, html[data-grad]) ----
-   Each loops back to its first color so the shimmer is seamless.
-   Dark mode uses lifted versions so the darkest stop stays readable. */
-:root, :root[data-grad="ember"] {
-  --text-grad: linear-gradient(90deg, #d4621a, #f3ac53, #9a3412, #d4621a);
-}
-:root[data-grad="original"] { --text-grad: linear-gradient(90deg, #d4621a, #f3ac53, #e0457b, #d4621a); }
-:root[data-grad="sunset"]   { --text-grad: linear-gradient(90deg, #f3ac53, #f4776a, #c2410c, #f3ac53); }
-:root[data-grad="copper"]   { --text-grad: linear-gradient(90deg, #8a4a1e, #e8964f, #f9d9a8, #e8964f, #8a4a1e); }
-:root[data-grad="espresso"] { --text-grad: linear-gradient(90deg, #2a1a0e, #d4621a, #f3ac53, #d4621a, #2a1a0e); }
-
-:root.dark, :root.dark[data-grad="ember"],
-:root:not(.dark) .bg-foreground, :root:not(.dark)[data-grad="ember"] .bg-foreground {
-  --text-grad: linear-gradient(90deg, #ee7a33, #f6b35e, #e0662a, #ee7a33);
-}
-:root.dark[data-grad="original"], :root:not(.dark)[data-grad="original"] .bg-foreground { --text-grad: linear-gradient(90deg, #ff8a4c, #f6b35e, #ff6f9c, #ff8a4c); }
-:root.dark[data-grad="sunset"], :root:not(.dark)[data-grad="sunset"] .bg-foreground   { --text-grad: linear-gradient(90deg, #f6b35e, #ff8a7a, #f0652a, #f6b35e); }
-:root.dark[data-grad="copper"], :root:not(.dark)[data-grad="copper"] .bg-foreground   { --text-grad: linear-gradient(90deg, #c46a2e, #f0a868, #fbe3bf, #f0a868, #c46a2e); }
-:root.dark[data-grad="espresso"], :root:not(.dark)[data-grad="espresso"] .bg-foreground { --text-grad: linear-gradient(90deg, #f8ecdc, #ee7a33, #f6b35e, #ee7a33, #f8ecdc); }
+/* ---- Text gradient (Ember) ----
+   Loops back to its first color so the shimmer is seamless.
+   Dark mode (and dark panels in light mode) use a lifted version so the darkest stop stays readable. */
+:root { --text-grad: linear-gradient(90deg, #d4621a, #f3ac53, #9a3412, #d4621a); }
+:root.dark, :root:not(.dark) .bg-foreground { --text-grad: linear-gradient(90deg, #ee7a33, #f6b35e, #e0662a, #ee7a33); }
 
 /* ---- Wave background (WebGL, src/components/wave.tsx) ---- */
 .wave-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

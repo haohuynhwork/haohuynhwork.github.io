@@ -2,8 +2,8 @@ import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
 import { Languages, Menu, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Aurora, useBackground } from "@/components/fx";
-import { StylePicker, ThemePicker } from "@/components/style-picker";
+import { Aurora } from "@/components/fx";
+import { ThemePicker } from "@/components/style-picker";
 import { me } from "@/config/me";
 import { profile } from "@/lib/data";
 import { I18nProvider, LANG_LABEL, LANG_NAME, LANGS, useI18n } from "@/lib/i18n";
@@ -47,7 +47,6 @@ function LangToggle() {
 }
 
 function RootLayout() {
-  const { bg, setBg } = useBackground();
   const [open, setOpen] = useState(false);
   const { t, l } = useI18n();
   // Page title from your config, e.g. "Hao Huynh — Full-stack Engineer"
@@ -69,7 +68,7 @@ function RootLayout() {
   );
   return (
     <div className="grain relative isolate flex min-h-screen flex-col overflow-x-clip">
-      <Aurora variant={bg} />
+      <Aurora />
       <Suspense>
         <Devtools />
       </Suspense>
@@ -81,7 +80,6 @@ function RootLayout() {
           <div className="hidden items-center gap-1 sm:flex">
             {navLinks}
           </div>
-          <StylePicker bg={bg} setBg={setBg} />
           <LangToggle />
           <ThemePicker />
           <Button variant="ghost" size="icon" className="sm:hidden" aria-label={t.nav.menu} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
