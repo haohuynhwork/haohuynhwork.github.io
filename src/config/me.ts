@@ -28,7 +28,7 @@ export const me = {
   timezone: "Asia/Ho_Chi_Minh",
 
   // Online
-  website: "https://your-portfolio.example",
+  website: "https://haohuynhwork.github.io",
   links: {
     github: "https://github.com/haohuynhwork",
     linkedin: "https://www.linkedin.com/in/hao-huynh-1a155b429/",
