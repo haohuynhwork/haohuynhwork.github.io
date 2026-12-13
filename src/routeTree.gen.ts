@@ -9,129 +9,205 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as CursorsRouteImport } from './routes/cursors'
-import { Route as SubnetRouteImport } from './routes/subnet'
-import { Route as homeIndexRouteImport } from './routes/(home)/index'
-import { Route as ProjectsIndexRouteImport } from './routes/projects/index'
-import { Route as ProjectsSlugRouteRouteImport } from './routes/projects/$slug/route'
+import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
+import { Route as Char123LangChar125CrashRouteImport } from './routes/{-$lang}/crash'
+import { Route as Char123LangChar125CursorsRouteImport } from './routes/{-$lang}/cursors'
+import { Route as Char123LangChar125SubnetRouteImport } from './routes/{-$lang}/subnet'
+import { Route as Char123LangChar125homeIndexRouteImport } from './routes/{-$lang}/(home)/index'
+import { Route as Char123LangChar125ProjectsIndexRouteImport } from './routes/{-$lang}/projects/index'
+import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$lang}/projects/$slug'
 
-const CursorsRoute = CursorsRouteImport.update({
-  id: '/cursors',
-  path: '/cursors',
+const Char123LangChar125RouteRoute = Char123LangChar125RouteRouteImport.update({
+  id: '/{-$lang}',
+  path: '/{-$lang}',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SubnetRoute = SubnetRouteImport.update({
-  id: '/subnet',
-  path: '/subnet',
-  getParentRoute: () => rootRouteImport,
+const Char123LangChar125CrashRoute = Char123LangChar125CrashRouteImport.update({
+  id: '/crash',
+  path: '/crash',
+  getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
-const homeIndexRoute = homeIndexRouteImport.update({
-  id: '/(home)/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsSlugRouteRoute = ProjectsSlugRouteRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const Char123LangChar125CursorsRoute =
+  Char123LangChar125CursorsRouteImport.update({
+    id: '/cursors',
+    path: '/cursors',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125SubnetRoute =
+  Char123LangChar125SubnetRouteImport.update({
+    id: '/subnet',
+    path: '/subnet',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125homeIndexRoute =
+  Char123LangChar125homeIndexRouteImport.update({
+    id: '/(home)/',
+    path: '/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ProjectsIndexRoute =
+  Char123LangChar125ProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ProjectsSlugRoute =
+  Char123LangChar125ProjectsSlugRouteImport.update({
+    id: '/projects/$slug',
+    path: '/projects/$slug',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/cursors': typeof CursorsRoute
-  '/subnet': typeof SubnetRoute
-  '/projects/$slug': typeof ProjectsSlugRouteRoute
-  '/': typeof homeIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
+  '/{-$lang}/crash': typeof Char123LangChar125CrashRoute
+  '/{-$lang}/cursors': typeof Char123LangChar125CursorsRoute
+  '/{-$lang}/subnet': typeof Char123LangChar125SubnetRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/': typeof Char123LangChar125homeIndexRoute
+  '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/cursors': typeof CursorsRoute
-  '/subnet': typeof SubnetRoute
-  '/projects/$slug': typeof ProjectsSlugRouteRoute
-  '/': typeof homeIndexRoute
-  '/projects': typeof ProjectsIndexRoute
+  '/{-$lang}/crash': typeof Char123LangChar125CrashRoute
+  '/{-$lang}/cursors': typeof Char123LangChar125CursorsRoute
+  '/{-$lang}/subnet': typeof Char123LangChar125SubnetRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}': typeof Char123LangChar125homeIndexRoute
+  '/{-$lang}/projects': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/cursors': typeof CursorsRoute
-  '/subnet': typeof SubnetRoute
-  '/projects/$slug': typeof ProjectsSlugRouteRoute
-  '/(home)/': typeof homeIndexRoute
-  '/projects/': typeof ProjectsIndexRoute
+  '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
+  '/{-$lang}/crash': typeof Char123LangChar125CrashRoute
+  '/{-$lang}/cursors': typeof Char123LangChar125CursorsRoute
+  '/{-$lang}/subnet': typeof Char123LangChar125SubnetRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/(home)/': typeof Char123LangChar125homeIndexRoute
+  '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/cursors' | '/subnet' | '/projects/$slug' | '/' | '/projects/'
+  fullPaths:
+    | '/{-$lang}'
+    | '/{-$lang}/crash'
+    | '/{-$lang}/cursors'
+    | '/{-$lang}/subnet'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/'
+    | '/{-$lang}/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/cursors' | '/subnet' | '/projects/$slug' | '/' | '/projects'
+  to:
+    | '/{-$lang}/crash'
+    | '/{-$lang}/cursors'
+    | '/{-$lang}/subnet'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}'
+    | '/{-$lang}/projects'
   id:
     | '__root__'
-    | '/cursors'
-    | '/subnet'
-    | '/projects/$slug'
-    | '/(home)/'
-    | '/projects/'
+    | '/{-$lang}'
+    | '/{-$lang}/crash'
+    | '/{-$lang}/cursors'
+    | '/{-$lang}/subnet'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/(home)/'
+    | '/{-$lang}/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  CursorsRoute: typeof CursorsRoute
-  SubnetRoute: typeof SubnetRoute
-  ProjectsSlugRouteRoute: typeof ProjectsSlugRouteRoute
-  homeIndexRoute: typeof homeIndexRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
+  Char123LangChar125RouteRoute: typeof Char123LangChar125RouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/cursors': {
-      id: '/cursors'
+    '/{-$lang}': {
+      id: '/{-$lang}'
+      path: '/{-$lang}'
+      fullPath: '/{-$lang}'
+      preLoaderRoute: typeof Char123LangChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/crash': {
+      id: '/{-$lang}/crash'
+      path: '/crash'
+      fullPath: '/{-$lang}/crash'
+      preLoaderRoute: typeof Char123LangChar125CrashRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/cursors': {
+      id: '/{-$lang}/cursors'
       path: '/cursors'
-      fullPath: '/cursors'
-      preLoaderRoute: typeof CursorsRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/cursors'
+      preLoaderRoute: typeof Char123LangChar125CursorsRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/subnet': {
-      id: '/subnet'
+    '/{-$lang}/subnet': {
+      id: '/{-$lang}/subnet'
       path: '/subnet'
-      fullPath: '/subnet'
-      preLoaderRoute: typeof SubnetRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/subnet'
+      preLoaderRoute: typeof Char123LangChar125SubnetRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/(home)/': {
-      id: '/(home)/'
+    '/{-$lang}/(home)/': {
+      id: '/{-$lang}/(home)/'
       path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof homeIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/'
+      preLoaderRoute: typeof Char123LangChar125homeIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/projects/': {
-      id: '/projects/'
+    '/{-$lang}/projects/': {
+      id: '/{-$lang}/projects/'
       path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/projects/'
+      preLoaderRoute: typeof Char123LangChar125ProjectsIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/projects/$slug': {
-      id: '/projects/$slug'
+    '/{-$lang}/projects/$slug': {
+      id: '/{-$lang}/projects/$slug'
       path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/projects/$slug'
+      preLoaderRoute: typeof Char123LangChar125ProjectsSlugRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
   }
 }
 
+interface Char123LangChar125RouteRouteChildren {
+  Char123LangChar125CrashRoute: typeof Char123LangChar125CrashRoute
+  Char123LangChar125CursorsRoute: typeof Char123LangChar125CursorsRoute
+  Char123LangChar125SubnetRoute: typeof Char123LangChar125SubnetRoute
+  Char123LangChar125ProjectsSlugRoute: typeof Char123LangChar125ProjectsSlugRoute
+  Char123LangChar125homeIndexRoute: typeof Char123LangChar125homeIndexRoute
+  Char123LangChar125ProjectsIndexRoute: typeof Char123LangChar125ProjectsIndexRoute
+}
+
+const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
+  {
+    Char123LangChar125CrashRoute: Char123LangChar125CrashRoute,
+    Char123LangChar125CursorsRoute: Char123LangChar125CursorsRoute,
+    Char123LangChar125SubnetRoute: Char123LangChar125SubnetRoute,
+    Char123LangChar125ProjectsSlugRoute: Char123LangChar125ProjectsSlugRoute,
+    Char123LangChar125homeIndexRoute: Char123LangChar125homeIndexRoute,
+    Char123LangChar125ProjectsIndexRoute: Char123LangChar125ProjectsIndexRoute,
+  }
+
+const Char123LangChar125RouteRouteWithChildren =
+  Char123LangChar125RouteRoute._addFileChildren(
+    Char123LangChar125RouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
-  CursorsRoute: CursorsRoute,
-  SubnetRoute: SubnetRoute,
-  ProjectsSlugRouteRoute: ProjectsSlugRouteRoute,
-  homeIndexRoute: homeIndexRoute,
-  ProjectsIndexRoute: ProjectsIndexRoute,
+  Char123LangChar125RouteRoute: Char123LangChar125RouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

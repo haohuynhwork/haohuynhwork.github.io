@@ -9,7 +9,10 @@ export const me = {
   // Name
   fullName: "Huỳnh Chí Hào",
   shortName: "Hào Huỳnh", // shown in the header, footer and page title
+  // Name in page titles. English uses the unaccented spelling so searches typed without accents match.
+  titleName: { en: "Hao Huynh", vi: "Hào Huỳnh" } as Localized,
   givenName: "Hào", // first name, e.g. "Hao"
+  middleName: "Chí", // e.g. "Chi"; leave "" if none
   familyName: "Huỳnh", // last name, e.g. "Huynh"
   nickname: "Hào", // what friends call you, e.g. "Hao" — shown as "Hi, I'm …" in the hero; leave "" to hide
 
@@ -28,7 +31,7 @@ export const me = {
   timezone: "Asia/Ho_Chi_Minh",
 
   // Online
-  website: "https://haohuynhwork.github.io",
+  website: import.meta.env.VITE_SITE_URL, // set in .env.local locally, and as a github-pages environment variable on GitHub for deploys
   links: {
     // The key is the button label.
     GitHub: "https://github.com/haohuynhwork",
