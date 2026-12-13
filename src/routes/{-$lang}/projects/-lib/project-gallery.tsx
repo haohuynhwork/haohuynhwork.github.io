@@ -15,7 +15,13 @@ import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 /** Slides of a project's video + screenshots, with captions and thumbnail strip. */
-export function ProjectGallery({ items, title }: { items: Media[]; title: string }) {
+export function ProjectGallery({
+  items,
+  title,
+}: {
+  items: Media[];
+  title: string;
+}) {
   const { l } = useI18n();
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
@@ -25,7 +31,9 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
     const on = () => setCurrent(api.selectedScrollSnap());
     on();
     api.on("select", on);
-    return () => { api.off("select", on); };
+    return () => {
+      api.off("select", on);
+    };
   }, [api]);
 
   // Click a slide to see it full screen (GLightbox). Embla swallows the click
@@ -33,7 +41,14 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
   const open = useRef<{ destroy: () => void }>(undefined);
   useEffect(() => () => open.current?.destroy(), []);
   const zoom = (i: number) =>
-    void openLightbox(items.map((m) => ({ href: mediaUrl(m.src), type: m.type, title: l(m.caption) })), i).then((lb) => {
+    void openLightbox(
+      items.map((m) => ({
+        href: mediaUrl(m.src),
+        type: m.type,
+        title: l(m.caption),
+      })),
+      i,
+    ).then((lb) => {
       open.current?.destroy();
       open.current = lb;
     });
@@ -74,7 +89,9 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
                     />
                   )}
                 </button>
-                <figcaption className="mt-3 text-center text-sm text-muted-foreground">{l(m.caption)}</figcaption>
+                <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+                  {l(m.caption)}
+                </figcaption>
               </figure>
             </CarouselItem>
           ))}
@@ -93,13 +110,23 @@ export function ProjectGallery({ items, title }: { items: Media[]; title: string
             aria-current={i === current}
             className={cn(
               "relative overflow-hidden rounded-md border-2 transition-all",
-              i === current ? "border-secondary" : "border-transparent opacity-60 hover:opacity-100",
+              i === current
+                ? "border-secondary"
+                : "border-transparent opacity-60 hover:opacity-100",
             )}
           >
-            <Picture src={m.type === "video" ? m.poster : m.src} sizes="(min-width: 1024px) 240px, 25vw" alt="" className="aspect-[16/10] w-full object-cover" loading="lazy" />
+            <Picture
+              src={m.type === "video" ? m.poster : m.src}
+              sizes="(min-width: 1024px) 240px, 25vw"
+              alt=""
+              className="aspect-[16/10] w-full object-cover"
+              loading="lazy"
+            />
             {m.type === "video" && (
               <span className="absolute inset-0 grid place-items-center">
-                <span className="grid size-6 place-items-center rounded-full bg-black/55 text-[10px] text-white">▶</span>
+                <span className="grid size-6 place-items-center rounded-full bg-black/55 text-[10px] text-white">
+                  ▶
+                </span>
               </span>
             )}
           </button>

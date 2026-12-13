@@ -87,7 +87,8 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   const sh = gl.createShader(type)!;
   gl.shaderSource(sh, src);
   gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) ?? "shader");
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS))
+    throw new Error(gl.getShaderInfoLog(sh) ?? "shader");
   return sh;
 }
 
@@ -96,8 +97,14 @@ export function Wave() {
 
   useEffect(() => {
     const canvas = ref.current!;
-    const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
-    if (!gl) { canvas.dataset.fallback = ""; return; }
+    const gl = canvas.getContext("webgl", {
+      premultipliedAlpha: true,
+      antialias: false,
+    });
+    if (!gl) {
+      canvas.dataset.fallback = "";
+      return;
+    }
 
     let prog: WebGLProgram;
     try {
@@ -106,11 +113,19 @@ export function Wave() {
       gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
       gl.linkProgram(prog);
       gl.useProgram(prog);
-    } catch (e) { console.warn("wave shader:", e); canvas.dataset.fallback = ""; return; }
+    } catch (e) {
+      console.warn("wave shader:", e);
+      canvas.dataset.fallback = "";
+      return;
+    }
 
     const buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+      gl.STATIC_DRAW,
+    );
     const loc = gl.getAttribLocation(prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -135,21 +150,34 @@ export function Wave() {
     const frame = (now: number) => {
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uT, (now - start) / 1000);
-      gl.uniform1f(uDark, document.documentElement.classList.contains("dark") ? 1 : 0);
-      // right edge of the max-w-5xl (1024px) content column, in canvas pixels
+      gl.uniform1f(
+        uDark,
+        document.documentElement.classList.contains("dark") ? 1 : 0,
+      );
+      // right edge of the max-w-7xl (1280px) content column, in canvas pixels
       const cw = canvas.clientWidth;
-      gl.uniform1f(uAnchor, (cw / 2 + Math.min(512, cw / 2 - 16)) * scale);
+      gl.uniform1f(uAnchor, (cw / 2 + Math.min(640, cw / 2 - 16)) * scale);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (!reduce && !document.hidden) raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
-    const onVis = () => { if (!document.hidden && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } };
+    const onVis = () => {
+      if (!document.hidden && !reduce) {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(frame);
+      }
+    };
     document.addEventListener("visibilitychange", onVis);
     // Redraw once on theme change when not animating
-    const mo = new MutationObserver(() => { if (reduce) requestAnimationFrame(frame); });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const mo = new MutationObserver(() => {
+      if (reduce) requestAnimationFrame(frame);
+    });
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     return () => {
       cancelAnimationFrame(raf);

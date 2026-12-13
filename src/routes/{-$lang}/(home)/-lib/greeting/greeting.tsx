@@ -8,14 +8,21 @@ export function Greeting({ children }: { children: ReactNode }) {
   return (
     <p className="mb-3 text-lg text-muted-foreground sm:text-xl">
       <span
-        onMouseEnter={() => { hovered.current = true; setState("waving"); }}
-        onMouseLeave={() => { hovered.current = false; }}
+        onMouseEnter={() => {
+          hovered.current = true;
+          setState("waving");
+        }}
+        onMouseLeave={() => {
+          hovered.current = false;
+        }}
       >
         {children}{" "}
         <span
           className="greeting-hand"
           data-state={state}
-          onAnimationIteration={() => { if (!hovered.current) setState("idle"); }}
+          onAnimationIteration={() => {
+            if (!hovered.current) setState("idle");
+          }}
           onAnimationEnd={() => setState("idle")}
         >
           👋

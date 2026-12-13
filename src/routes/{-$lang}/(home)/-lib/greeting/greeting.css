@@ -1,0 +1,60 @@
+/* Hero greeting 👋 (greeting.tsx) */
+.greeting-hand {
+  display: inline-block;
+  transform-origin: 70% 70%;
+}
+.greeting-hand[data-state="intro"] {
+  animation: greeting-wave 2.4s ease-in-out 1;
+}
+.greeting-hand[data-state="waving"] {
+  animation: greeting-wave-loop 1.44s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting-hand {
+    animation: none !important;
+  }
+}
+
+/* One wave, then rest (60%–100%) */
+@keyframes greeting-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(14deg);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+/* Same motion without the rest, for looping on hover at the same speed (1.44s = 60% of 2.4s) */
+@keyframes greeting-wave-loop {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  16.667%,
+  50% {
+    transform: rotate(14deg);
+  }
+  33.333% {
+    transform: rotate(-8deg);
+  }
+  66.667% {
+    transform: rotate(-4deg);
+  }
+  83.333% {
+    transform: rotate(10deg);
+  }
+}

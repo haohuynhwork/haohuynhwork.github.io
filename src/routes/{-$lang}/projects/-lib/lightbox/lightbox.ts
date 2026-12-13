@@ -12,10 +12,17 @@ export interface LightboxItem {
 
 // Opens GLightbox on `items` at `index`; destroy the result when done.
 // Loaded on first use: glightbox reads `window` as soon as it's imported.
-export async function openLightbox(items: LightboxItem[], index: number): Promise<{ destroy: () => void }> {
+export async function openLightbox(
+  items: LightboxItem[],
+  index: number,
+): Promise<{ destroy: () => void }> {
   const { default: GLightbox } = await import("glightbox");
   const lightbox = GLightbox({
-    elements: items.map((item) => ({ href: item.href, type: item.type, title: item.title ?? "" })) as [],
+    elements: items.map((item) => ({
+      href: item.href,
+      type: item.type,
+      title: item.title ?? "",
+    })) as [],
     autoplayVideos: true,
   });
   lightbox.openAt(Math.max(0, index));
