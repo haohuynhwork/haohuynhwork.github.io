@@ -5,7 +5,14 @@ import { mediaUrl, picture } from "@/lib/media";
  * <img> for a project media path ("/media/<slug>/x.webp"): serves AVIF/WebP at the width the
  * layout needs, per `sizes`. SVGs render as a plain <img>. Other props go to the <img>.
  */
-export function Picture({ src, sizes, ...img }: Omit<ComponentProps<"img">, "src" | "srcSet"> & { src: string; sizes: string }) {
+export function Picture({
+  src,
+  sizes,
+  ...img
+}: Omit<ComponentProps<"img">, "src" | "srcSet"> & {
+  src: string;
+  sizes: string;
+}) {
   const pic = picture(src);
   if (!pic) return <img src={mediaUrl(src)} {...img} />;
   return (

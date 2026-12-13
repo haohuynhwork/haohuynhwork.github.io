@@ -1,4 +1,22 @@
-import { type SimpleIcon, siPrisma, siKdeplasma, siLivekit, siWebrtc, siExpress, siNextdotjs, siApachekafka, siFfmpeg, siMariadb, siNginx, siOpensearch, siRust, siShadcnui, siSocketdotio, siTanstack, siWordpress } from "simple-icons";
+import {
+  type SimpleIcon,
+  siPrisma,
+  siKdeplasma,
+  siLivekit,
+  siWebrtc,
+  siExpress,
+  siNextdotjs,
+  siApachekafka,
+  siFfmpeg,
+  siMariadb,
+  siNginx,
+  siOpensearch,
+  siRust,
+  siShadcnui,
+  siSocketdotio,
+  siTanstack,
+  siWordpress,
+} from "simple-icons";
 import qt from "devicon/icons/qt/qt-original.svg";
 import cmake from "devicon/icons/cmake/cmake-original.svg";
 import jquery from "devicon/icons/jquery/jquery-original.svg";
@@ -38,6 +56,9 @@ import nodejs from "devicon/icons/nodejs/nodejs-original.svg";
 import postman from "devicon/icons/postman/postman-original.svg";
 import postgresql from "devicon/icons/postgresql/postgresql-original.svg";
 import react from "devicon/icons/react/react-original.svg";
+import angular from "devicon/icons/angular/angular-original.svg"; // current logo; "angularjs" is the old shield
+import vue from "devicon/icons/vuejs/vuejs-original.svg";
+import nuxt from "devicon/icons/nuxt/nuxt-original.svg"; // current logo (nuxt.com/design-kit); "nuxtjs" is the pre-2022 one
 import redis from "devicon/icons/redis/redis-original.svg";
 import tailwind from "devicon/icons/tailwindcss/tailwindcss-original.svg";
 import typescript from "devicon/icons/typescript/typescript-original.svg";
@@ -56,6 +77,11 @@ const LOGOS: Record<string, string> = {
   Terraform: terraform,
   RabbitMQ: rabbitmq,
   React: react,
+  Angular: angular,
+  "Vue.js": vue,
+  Vue: vue,
+  Nuxt: nuxt,
+  "Nuxt.js": nuxt,
   "Node.js": nodejs,
   NestJS: nestjs,
   Python: python,
@@ -99,11 +125,14 @@ const LOGOS: Record<string, string> = {
 };
 
 // Not in Devicon (or only as a mascot): Simple Icons marks drawn in their brand color.
-const COLORED: Record<string, SimpleIcon> = { OpenSearch: siOpensearch, WordPress: siWordpress, Nginx: siNginx };
+const COLORED: Record<string, SimpleIcon> = {
+  OpenSearch: siOpensearch,
+  WordPress: siWordpress,
+  Nginx: siNginx,
+};
 
 // Detailed marks that turn to mush at 16px: white glyph on a solid brand-color tile.
-const TILE: Record<string, { icon: SimpleIcon; bg: string; fg: string }> = {
-};
+const TILE: Record<string, { icon: SimpleIcon; bg: string; fg: string }> = {};
 
 // Not in Devicon: single-color marks from Simple Icons (CC0), drawn in the text color.
 const MONO: Record<string, SimpleIcon> = {
@@ -153,25 +182,60 @@ const BRAND: Record<string, { light: string; dark: string; title: string }> = {
 // Wide wordmarks / padded artboards look tiny at icon size: scale them up optically.
 const SCALE: Record<string, number> = { ChatGPT: 1.45, Codex: 1.45 };
 
-export function TechIcon({ name, className }: { name: string; className?: string }) {
+export function TechIcon({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
   const s = SCALE[name];
   const style = s ? { transform: `scale(${s})` } : undefined;
   const brand = BRAND[name];
   if (brand)
     return (
       <>
-        <img src={brand.light} loading="lazy" style={style} alt="" aria-hidden title={brand.title} className={cn("size-3.5 shrink-0 dark:hidden", className)} />
-        <img src={brand.dark} loading="lazy" style={style} alt="" aria-hidden title={brand.title} className={cn("hidden size-3.5 shrink-0 dark:block", className)} />
+        <img
+          src={brand.light}
+          loading="lazy"
+          style={style}
+          alt={name}
+          aria-hidden
+          title={brand.title}
+          className={cn("size-3.5 shrink-0 dark:hidden", className)}
+        />
+        <img
+          src={brand.dark}
+          loading="lazy"
+          style={style}
+          alt={name}
+          aria-hidden
+          title={brand.title}
+          className={cn("hidden size-3.5 shrink-0 dark:block", className)}
+        />
       </>
     );
   const src = LOGOS[name];
-  if (src) return <img src={src} loading="lazy" style={style} alt="" aria-hidden className={cn("size-3.5 shrink-0 object-contain", className)} />;
+  if (src)
+    return (
+      <img
+        src={src}
+        loading="lazy"
+        style={style}
+        alt={name}
+        aria-hidden
+        className={cn("size-3.5 shrink-0 object-contain", className)}
+      />
+    );
   const tile = TILE[name];
   if (tile)
     return (
       <span
         aria-hidden
-        className={cn("grid size-3.5 shrink-0 place-items-center rounded-[3px]", className)}
+        className={cn(
+          "grid size-3.5 shrink-0 place-items-center rounded-[3px]",
+          className,
+        )}
         style={{ background: tile.bg }}
       >
         <svg viewBox="0 0 24 24" className="size-[78%]" fill={tile.fg}>
@@ -182,21 +246,37 @@ export function TechIcon({ name, className }: { name: string; className?: string
   const colored = COLORED[name];
   if (colored)
     return (
-      <svg viewBox="0 0 24 24" aria-hidden style={style} className={cn("size-3.5 shrink-0", className)} fill={`#${colored.hex}`}>
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden
+        style={style}
+        className={cn("size-3.5 shrink-0", className)}
+        fill={`#${colored.hex}`}
+      >
         <path d={colored.path} />
       </svg>
     );
   const mono = MONO[name];
   if (mono)
     return (
-      <svg viewBox="0 0 24 24" aria-hidden className={cn("size-3.5 shrink-0 fill-current", className)}>
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden
+        className={cn("size-3.5 shrink-0 fill-current", className)}
+      >
         <path d={mono.path} />
       </svg>
     );
   return null;
 }
 
-export function TechBadge({ name, className }: { name: string; className?: string }) {
+export function TechBadge({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
   return (
     <Badge variant="outline" className={cn("gap-1.5", className)}>
       <TechIcon name={name} />

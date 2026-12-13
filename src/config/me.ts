@@ -8,10 +8,15 @@ import type { Localized } from "@/lib/i18n";
 export const me = {
   // Name
   fullName: "Huỳnh Chí Hào",
-  shortName: "Hào Huỳnh", // shown in the header, footer and page title
+  // Full name per language. English uses Western order (given, middle, family) to match "Hao Huynh".
+  displayName: { en: "Hao Chi Huynh", vi: "Huỳnh Chí Hào" } as Localized,
+  shortName: { en: "Hao Huynh", vi: "Hào Huỳnh" } as Localized, // shown in the header and footer
+  // Name in page titles. English uses the unaccented spelling so searches typed without accents match.
+  titleName: { en: "Hao Huynh", vi: "Hào Huỳnh" } as Localized,
   givenName: "Hào", // first name, e.g. "Hao"
+  middleName: "Chí", // e.g. "Chi"; leave "" if none
   familyName: "Huỳnh", // last name, e.g. "Huynh"
-  nickname: "Hào", // what friends call you, e.g. "Hao" — shown as "Hi, I'm …" in the hero; leave "" to hide
+  nickname: { en: "Hao", vi: "Hào" } as Localized, // shown as "Hi, I'm …" in the hero; use "" for both to hide
 
   // Contact
   email: "haohuynh.work@gmail.com",
@@ -28,7 +33,7 @@ export const me = {
   timezone: "Asia/Ho_Chi_Minh",
 
   // Online
-  website: "https://haohuynhwork.github.io",
+  website: import.meta.env.VITE_SITE_URL, // set in .env.local locally, and as a github-pages environment variable on GitHub for deploys
   links: {
     // The key is the button label.
     GitHub: "https://github.com/haohuynhwork",

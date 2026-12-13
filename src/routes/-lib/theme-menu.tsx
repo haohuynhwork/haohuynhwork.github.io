@@ -23,12 +23,21 @@ export default function ThemeMenu() {
   return (
     <DropdownMenu modal={false} defaultOpen>
       <DropdownMenuTrigger asChild>
-        <Button ref={trigger} variant="ghost" size="icon" aria-label={label} title={label}>
+        <Button
+          ref={trigger}
+          variant="ghost"
+          size="icon"
+          aria-label={label}
+          title={label}
+        >
           <Icon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="glass w-40">
-        <DropdownMenuRadioGroup value={theme} onValueChange={(v) => setTheme(v as Theme)}>
+        <DropdownMenuRadioGroup
+          value={theme}
+          onValueChange={(v) => setTheme(v as Theme)}
+        >
           {THEMES.map((v) => {
             const I = THEME_ICON[v];
             return (

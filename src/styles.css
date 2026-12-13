@@ -3,6 +3,7 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/fraunces/full.css";
 @import "@fontsource-variable/fraunces/full-italic.css";
+@import "./styles/cursors.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -36,112 +37,383 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* Palette from monokit-starter public site (fef3e2 / f4ae52 / d4621a / 2a1a0e) */
+/* Neutral base + multi-tint accents.
+   Base is plain zinc/white; color comes from the --tint-* set. Wrap any block in
+   .tint-blue / .tint-violet / .tint-teal / .tint-rose / .tint-amber to re-point
+   primary/secondary (and every bg-/text-/ring-secondary inside) at that hue. */
 :root {
   --radius: 0.25rem;
-  --background: #fef3e2;
-  --canvas: #fef2e1;
-  --foreground: #2a1a0e;
-  --card: #fffdf8;
-  --card-foreground: #2a1a0e;
-  --popover: #fffdf8;
-  --popover-foreground: #2a1a0e;
-  --primary: #f3ac53;
-  --primary-foreground: #2a1a0e;
-  --secondary: #d4621a;
-  --secondary-foreground: #fef3e2;
-  --muted: #f9e2c2;
-  --muted-foreground: #6b4a32;
-  --accent: #f8d6a4;
-  --accent-foreground: #2a1a0e;
+  --tint-blue: #3b82f6;
+  --tint-violet: #8b5cf6;
+  --tint-teal: #14b8a6;
+  --tint-rose: #f43f5e;
+  --tint-orange: #f97316;
+  --tint-amber: #f59e0b;
+  --background: #fafafa;
+  /* Page base color (body + the full-screen .bg-grid layer) */
+  --canvas: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #3f3f46;
+  --secondary-foreground: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #efd2a8;
-  --input: #e8c597;
-  --ring: #f4ae52;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #a1a1aa;
 }
 
 .dark {
   color-scheme: dark;
-  /* Layered warm darks: canvas < background < card < popover/accent */
-  --canvas: #0f0a07;
-  --background: #140d09;
-  --foreground: #f8ecdc;
-  --card: #1e140d;
-  --card-foreground: #f8ecdc;
-  --popover: #241811;
-  --popover-foreground: #f8ecdc;
-  --primary: #f6b35e;
-  --primary-foreground: #1a0f07;
-  --secondary: #ee7a33;
-  --secondary-foreground: #140d09;
-  --muted: #2a1d14;
-  --muted-foreground: #bfa58a;
-  --accent: #33241a;
-  --accent-foreground: #f8ecdc;
-  --border: rgb(248 236 220 / 9%);
-  --input: rgb(248 236 220 / 14%);
-  --ring: #f6b35e;
+  --tint-blue: #60a5fa;
+  --tint-violet: #a78bfa;
+  --tint-teal: #2dd4bf;
+  --tint-rose: #fb7185;
+  --tint-orange: #fb923c;
+  --tint-amber: #fbbf24;
+  --canvas: #09090b;
+  --background: #0c0c0e;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #1f1f23;
+  --popover-foreground: #fafafa;
+  --primary: #fafafa;
+  --primary-foreground: #09090b;
+  --secondary: #d4d4d8;
+  --secondary-foreground: #09090b;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --border: rgb(250 250 250 / 9%);
+  --input: rgb(250 250 250 / 14%);
+  --ring: #71717a;
+}
+
+.tint-blue {
+  --spot: var(--tint-blue);
+  --secondary: var(--tint-blue);
+  --primary: color-mix(in oklab, var(--tint-blue) 45%, var(--canvas));
+}
+.tint-violet {
+  --spot: var(--tint-violet);
+  --secondary: var(--tint-violet);
+  --primary: color-mix(in oklab, var(--tint-violet) 45%, var(--canvas));
+}
+.tint-teal {
+  --spot: var(--tint-teal);
+  --secondary: var(--tint-teal);
+  --primary: color-mix(in oklab, var(--tint-teal) 45%, var(--canvas));
+}
+.tint-rose {
+  --spot: var(--tint-rose);
+  --secondary: var(--tint-rose);
+  --primary: color-mix(in oklab, var(--tint-rose) 45%, var(--canvas));
+}
+.tint-amber {
+  --spot: var(--tint-amber);
+  --secondary: var(--tint-amber);
+  --primary: color-mix(in oklab, var(--tint-amber) 45%, var(--canvas));
 }
 
 @layer base {
-  .font-serif { font-weight: 420; font-variation-settings: "SOFT" 50, "WONK" 0; letter-spacing: -0.02em; }
-  * { @apply border-border outline-ring/50; }
-  html { scroll-behavior: smooth; }
-  body { @apply bg-background text-foreground font-sans antialiased; }
+  .font-serif {
+    font-weight: 420;
+    font-variation-settings:
+      "SOFT" 50,
+      "WONK" 0;
+    letter-spacing: -0.02em;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas text-foreground font-sans antialiased;
+  }
 }
 
 /* ---------- Fancy layer: aurora, glass, gradient text, reveal ---------- */
+/* Mobile-first: the base styles below are the cheap version (phones, tablets, small windows).
+   The costly paint effects (backdrop blur, looping animations, blur reveals, grain) are added
+   only in the `Desktop` block at the end of this section. Animations default to none here. */
 @theme {
-  --animate-aurora: aurora 18s ease-in-out infinite alternate;
-  --animate-shine: shine 6s linear infinite;
-  --animate-float: float 7s ease-in-out infinite;
+  --animate-aurora: none;
+  --animate-shine: none;
+  --animate-sheen: none;
+  --animate-glint: none;
+  --animate-metal: none;
+  --animate-float: none;
 }
 @keyframes aurora {
-  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-  50% { transform: translate(8%, -6%) scale(1.15) rotate(20deg); }
-  100% { transform: translate(-6%, 8%) scale(0.95) rotate(-15deg); }
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate(8%, -6%) scale(1.15) rotate(20deg);
+  }
+  100% {
+    transform: translate(-6%, 8%) scale(0.95) rotate(-15deg);
+  }
 }
-@keyframes shine { to { background-position: 200% center; } }
-@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes shine {
+  to {
+    background-position: var(--grad-len) center;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
 
 .aurora-blob {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
+  filter: blur(40px);
   opacity: 0.55;
   animation: var(--animate-aurora);
 }
-.dark .aurora-blob { opacity: 0.3; }
-
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.dark .aurora-blob {
+  opacity: 0.3;
 }
 
 @utility glass {
-  background: color-mix(in oklab, var(--card) 55%, transparent);
-  /* Prefixed first: the build minifier keeps only the last of the pair, and Chrome needs the standard one */
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  background: color-mix(in oklab, var(--card) 85%, transparent);
   border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in oklab, white 40%, transparent), 0 8px 32px -12px color-mix(in oklab, var(--secondary) 35%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 40%, transparent),
+    0 8px 32px -12px color-mix(in oklab, var(--secondary) 35%, transparent);
 }
 
+/* The sticky header sits over moving content: near-solid where there's no blur behind it. */
+header.glass {
+  background: color-mix(in oklab, var(--card) 95%, transparent);
+}
+
+/* Rainbow text: a looping gradient (last stop = first stop) painted behind the text, clipped
+   to the glyphs, and repeated every --grad-len. The `shine` animation slides it sideways by
+   exactly one --grad-len, so the colors flow through the words seamlessly. A shorter
+   --grad-len packs more colors into each line. */
 @utility text-gradient {
+  --grad-len: 8em;
   background: var(--text-grad);
-  background-size: 200% auto;
+  background-size: var(--grad-len) 100%;
+  background-repeat: repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: var(--animate-shine);
 }
 
+/* Static rainbow with a light band sweeping across it now and then (About statement).
+   Top layer = the light band (3x the text width), bottom = the fixed rainbow. */
+@utility text-rainbow-shine {
+  --grad-len: 8em;
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 43%,
+      rgb(255 255 255 / 75%) 50%,
+      transparent 57%
+    ),
+    var(--text-grad);
+  background-size:
+    300% 100%,
+    var(--grad-len) 100%;
+  background-repeat: no-repeat, repeat;
+  background-position:
+    100% center,
+    0 center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-glint);
+}
+@keyframes glint {
+  0% {
+    background-position:
+      100% center,
+      0 center;
+  }
+  50%,
+  100% {
+    background-position:
+      0% center,
+      0 center;
+  }
+}
+
+/* Shiny text: solid ink with a soft band of light sweeping across it now and then.
+   Two background layers, both clipped to the glyphs: top = the light band (transparent
+   elsewhere, 3x the text width), bottom = the solid ink color. */
+/* Brushed-metal text (hero tagline, philosophy numbers): chrome bands repeat per line (1lh),
+   a soft diagonal glint, fine dot specks and paper grain, fine horizontal brushing. On
+   desktop a light band sweeps across and the bands drift (see @keyframes metal). */
+@utility text-metal {
+  --m0: #18181b;
+  --m1: #3f3f46;
+  --m2: #71717a;
+  --hi: rgb(255 255 255 / 25%);
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 44%,
+      rgb(255 255 255 / 45%) 50%,
+      transparent 56%
+    ),
+    linear-gradient(
+      110deg,
+      transparent 30%,
+      var(--hi) 42%,
+      transparent 50%,
+      transparent 68%,
+      rgb(255 255 255 / 12%) 76%,
+      transparent 84%
+    ),
+    radial-gradient(circle, rgb(255 255 255 / 55%) 0 0.6px, transparent 1px),
+    radial-gradient(circle, rgb(255 255 255 / 35%) 0 0.5px, transparent 0.9px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 255 255 / 6%) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+      180deg,
+      var(--m1) 0%,
+      var(--m0) 30%,
+      var(--m1) 50%,
+      var(--m2) 56%,
+      var(--m0) 72%,
+      var(--m1) 100%
+    );
+  background-size:
+    300% 100%,
+    100% 100%,
+    7px 7px,
+    11px 11px,
+    160px 160px,
+    100% 100%,
+    100% 1lh;
+  background-position:
+    100% 0,
+    0 0,
+    0 0,
+    3px 5px,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat:
+    no-repeat, no-repeat, repeat, repeat, repeat, repeat, repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-metal);
+  /* Cast shadow so the metal letters sit slightly raised off the paper. */
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 40%))
+    drop-shadow(0 2px 3px rgb(0 0 0 / 12%));
+}
+/* Light sweep (first ~40% of the cycle, then rest) + chrome bands drifting down one line
+   height per cycle, so the loop is seamless. */
+@keyframes metal {
+  0% {
+    background-position:
+      100% 0,
+      0 0,
+      0 0,
+      3px 5px,
+      0 0,
+      0 0,
+      0 0;
+  }
+  40% {
+    background-position:
+      0% 0,
+      0 0,
+      0 0,
+      3px 5px,
+      0 0,
+      0 0,
+      0 0.4lh;
+  }
+  100% {
+    background-position:
+      0% 0,
+      0 0,
+      0 0,
+      3px 5px,
+      0 0,
+      0 0,
+      0 1lh;
+  }
+}
+.dark .text-metal {
+  --m0: #71717a;
+  --m1: #d4d4d8;
+  --m2: #e4e4e7;
+  --hi: rgb(255 255 255 / 35%);
+  filter: drop-shadow(0 0 6px rgb(255 255 255 / 22%))
+    drop-shadow(0 2px 3px rgb(255 255 255 / 12%));
+}
+
+@utility text-shine {
+  --grad-len: 8em;
+  --ink: var(--foreground);
+  --sheen: rgb(255 255 255 / 70%);
+  background-image:
+    linear-gradient(105deg, transparent 43%, var(--sheen) 50%, transparent 57%),
+    linear-gradient(var(--ink), var(--ink));
+  background-size:
+    300% 100%,
+    var(--grad-len) 100%;
+  background-repeat: no-repeat, repeat;
+  background-position:
+    100% center,
+    0 center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-sheen);
+}
+.dark .text-shine {
+  --ink: #d4d4d8; /* a touch below white, so the white glint can show */
+  --sheen: rgb(255 255 255 / 100%);
+}
+@keyframes sheen {
+  0% {
+    background-position:
+      100% center,
+      0 center;
+  }
+  50% {
+    background-position:
+      0% center,
+      calc(var(--grad-len) / 2) center;
+  }
+  100% {
+    background-position:
+      0% center,
+      var(--grad-len) center;
+  }
+}
+
 /* Spotlight that follows the cursor (set --mx/--my from JS) */
-.spotlight { position: relative; isolation: isolate; }
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
 .spotlight::before {
   content: "";
   position: absolute;
@@ -150,262 +422,436 @@
   z-index: -1;
   opacity: 0;
   transition: opacity 0.3s;
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--primary) 45%, transparent), transparent 70%);
+  /* Rainbow by default; .tint-* cards override --spot with their own hue. */
+  background: var(
+    --spot,
+    linear-gradient(
+      120deg,
+      var(--tint-rose),
+      var(--tint-orange),
+      var(--tint-amber),
+      var(--tint-teal),
+      var(--tint-blue),
+      var(--tint-violet)
+    )
+  );
+  mask-image: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(0 0 0 / 35%),
+    transparent 70%
+  );
 }
-.spotlight:hover::before { opacity: 1; }
+/* Only with a real pointer: on phones a tap leaves :hover stuck, freezing the glow at the
+   last touch point as a stray light patch on the card. */
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+}
 
-.reveal { opacity: 0; transform: translateY(24px); filter: blur(6px); transition: opacity 0.5s cubic-bezier(.2,.7,.2,1), transform 0.5s cubic-bezier(.2,.7,.2,1), filter 0.5s; transition-delay: var(--d, 0ms); }
-.reveal.in { opacity: 1; transform: none; filter: none; }
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.5s;
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
 /* Above-the-fold variant: plays on mount with no observer. Starts at 0.01, not 0,
    so the browser counts it as painted right away (keeps FCP/LCP fast). */
-.intro { animation: intro 0.5s cubic-bezier(.2,.7,.2,1) var(--d, 0ms) both; }
-@keyframes intro { from { opacity: 0.01; transform: translateY(24px); filter: blur(6px); } }
+.intro {
+  animation: intro 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+}
+@keyframes intro {
+  from {
+    opacity: 0.01;
+    transform: translateY(24px);
+  }
+}
+
+/* ---- Desktop: the fancy layer (mouse + wide screen) ---- */
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  :root {
+    --animate-aurora: aurora 18s ease-in-out infinite alternate;
+    --animate-shine: shine 6s linear infinite;
+    --animate-sheen: sheen 6s linear infinite;
+    --animate-glint: glint 6s ease-in-out infinite;
+    --animate-metal: none; /* light sweep + drift off; was: metal 8s linear infinite */
+    --animate-float: float 7s ease-in-out infinite;
+  }
+  .aurora-blob {
+    filter: blur(80px);
+  }
+  /* Grain: pre-rendered noise tile (an SVG feTurbulence filter re-renders on scroll in
+     Firefox mobile). */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("/textures/grain.webp");
+  }
+  .dark .grain::after {
+    opacity: 0.035;
+  }
+  /* Frosted glass. Prefixed first: the build minifier keeps only the last of the pair, and
+     Chrome needs the standard one. */
+  .glass,
+  header.glass {
+    background: color-mix(in oklab, var(--card) 55%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+  }
+  .dark .glass {
+    background: color-mix(in oklab, var(--card) 62%, transparent);
+  }
+  /* Touch devices: no live blur (costly on mobile GPUs, especially Firefox, with the ribbon
+     moving behind the header). A more opaque fill reads almost the same. */
+  @media (hover: none) {
+    .glass,
+    header.glass {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: color-mix(in oklab, var(--card) 92%, transparent);
+    }
+    .dark .glass {
+      background: color-mix(in oklab, var(--card) 94%, transparent);
+    }
+  }
+  .reveal:not(.in) {
+    filter: blur(6px);
+  }
+  @keyframes intro {
+    from {
+      opacity: 0.01;
+      transform: translateY(24px);
+      filter: blur(6px);
+    }
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .aurora-blob, .text-gradient, .animate-float { animation: none; }
-  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
-  .intro { animation: none; }
+  .aurora-blob,
+  .text-gradient,
+  .text-shine,
+  .animate-float {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .intro {
+    animation: none;
+  }
 }
 
 /* Page background: soft glow over a faint grid (src/components/fx.tsx Aurora) */
 .bg-grid {
-  background-color: var(--background);
+  /* Fixed full-screen layer: its own compositing layer, so scrolling doesn't repaint it. */
+  will-change: transform;
+  background-color: var(--canvas);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in oklab, var(--primary) 65%, transparent), transparent 70%),
-    linear-gradient(color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+    linear-gradient(
+      color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    48px 48px,
+    48px 48px;
+}
+
+/* Warm glow at the top of the page. Unlike the fixed grid above, it scrolls away with the page
+   (see TopGlow in __root.tsx), so it frames the hero without hanging over content further down. */
+.top-glow {
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--tint-rose) 9%, transparent),
+    color-mix(in oklab, var(--tint-amber) 9%, transparent),
+    color-mix(in oklab, var(--tint-teal) 9%, transparent),
+    color-mix(in oklab, var(--tint-blue) 9%, transparent),
+    color-mix(in oklab, var(--tint-violet) 9%, transparent)
+  );
+  mask-image: radial-gradient(ellipse 80% 45% at 50% 0%, #000, transparent 70%);
+}
+.dark .top-glow {
+  opacity: 0.7;
+}
+/* Touch devices: Chrome on Android moves fixed layers with the toolbar, so a fixed
+   background jumps by the address bar's height whenever it slides in or out. There the
+   background is part of the page instead (absolute over the whole page wrapper) and simply
+   scrolls with the content. The centered vignette is skipped: page-sized it would only
+   darken the very top and bottom of the page. */
+@media (hover: none) {
+  .bg-grid {
+    position: absolute !important;
+    inset: 0 !important;
+    height: auto !important;
+    will-change: auto;
+  }
+  .bg-grid::after {
+    display: none;
+  }
 }
 .bg-grid::after {
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 30%, var(--background) 85%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    var(--canvas) 85%
+  );
 }
 
-
-/* ---- Cursor set: Bibata Original Classic (GPL-3.0, see public/cursors/LICENSE.md) ----
-   Every CSS cursor keyword (except auto/none) has a custom version:
-   - var(--cur-<keyword>) to use in your own CSS
-   - .cursor-<keyword> Tailwind utilities are remapped
-   - inline style="cursor: <keyword>;" is remapped too
-   Generated list; native keyword is the fallback in each value. */
-@media (hover: hover) and (pointer: fine) {
-  :root {
-    --cur-default: url("/cursors/classic/arrow.svg") 7 2, default;
-    --cur-pointer: url("/cursors/classic/pointer.svg") 14 2, pointer;
-    --cur-text: url("/cursors/classic/text.svg") 16 16, text;
-    --cur-vertical-text: url("/cursors/classic/vertical-text.svg") 16 16, vertical-text;
-    --cur-help: url("/cursors/classic/help.svg") 5 11, help;
-    --cur-context-menu: url("/cursors/classic/context-menu.svg") 7 2, context-menu;
-    --cur-progress: url("/cursors/classic/progress.svg") 7 2, progress;
-    --cur-wait: url("/cursors/classic/wait.svg") 16 16, wait;
-    --cur-cell: url("/cursors/classic/cell.svg") 16 16, cell;
-    --cur-crosshair: url("/cursors/classic/crosshair.svg") 16 16, crosshair;
-    --cur-alias: url("/cursors/classic/alias.svg") 7 2, alias;
-    --cur-copy: url("/cursors/classic/copy.svg") 7 2, copy;
-    --cur-move: url("/cursors/classic/move.svg") 16 16, move;
-    --cur-all-scroll: url("/cursors/classic/move.svg") 16 16, all-scroll;
-    --cur-no-drop: url("/cursors/classic/no-drop.svg") 12 8, no-drop;
-    --cur-not-allowed: url("/cursors/classic/not-allowed.svg") 16 16, not-allowed;
-    --cur-grab: url("/cursors/classic/grab.svg") 18 10, grab;
-    --cur-grabbing: url("/cursors/classic/grabbing.svg") 16 8, grabbing;
-    --cur-zoom-in: url("/cursors/classic/zoom-in.svg") 14 14, zoom-in;
-    --cur-zoom-out: url("/cursors/classic/zoom-out.svg") 14 14, zoom-out;
-    --cur-e-resize: url("/cursors/classic/e-resize.svg") 29 16, e-resize;
-    --cur-n-resize: url("/cursors/classic/n-resize.svg") 16 3, n-resize;
-    --cur-ne-resize: url("/cursors/classic/ne-resize.svg") 29 3, ne-resize;
-    --cur-nw-resize: url("/cursors/classic/nw-resize.svg") 4 3, nw-resize;
-    --cur-s-resize: url("/cursors/classic/s-resize.svg") 16 29, s-resize;
-    --cur-se-resize: url("/cursors/classic/se-resize.svg") 29 29, se-resize;
-    --cur-sw-resize: url("/cursors/classic/sw-resize.svg") 3 29, sw-resize;
-    --cur-w-resize: url("/cursors/classic/w-resize.svg") 3 16, w-resize;
-    --cur-ew-resize: url("/cursors/classic/ew-resize.svg") 16 16, ew-resize;
-    --cur-ns-resize: url("/cursors/classic/ns-resize.svg") 16 16, ns-resize;
-    --cur-nesw-resize: url("/cursors/classic/nesw-resize.svg") 16 16, nesw-resize;
-    --cur-nwse-resize: url("/cursors/classic/nwse-resize.svg") 16 16, nwse-resize;
-    --cur-col-resize: url("/cursors/classic/ew-resize.svg") 16 16, col-resize;
-    --cur-row-resize: url("/cursors/classic/ns-resize.svg") 16 16, row-resize;
-    --cur-name: url("/cursors/name.svg") 7 2, default;
-  }
-  .dark {
-    --cur-default: url("/cursors/ice/arrow.svg") 7 2, default;
-    --cur-pointer: url("/cursors/ice/pointer.svg") 14 2, pointer;
-    --cur-text: url("/cursors/ice/text.svg") 16 16, text;
-    --cur-vertical-text: url("/cursors/ice/vertical-text.svg") 16 16, vertical-text;
-    --cur-help: url("/cursors/ice/help.svg") 5 11, help;
-    --cur-context-menu: url("/cursors/ice/context-menu.svg") 7 2, context-menu;
-    --cur-progress: url("/cursors/ice/progress.svg") 7 2, progress;
-    --cur-wait: url("/cursors/ice/wait.svg") 16 16, wait;
-    --cur-cell: url("/cursors/ice/cell.svg") 16 16, cell;
-    --cur-crosshair: url("/cursors/ice/crosshair.svg") 16 16, crosshair;
-    --cur-alias: url("/cursors/ice/alias.svg") 7 2, alias;
-    --cur-copy: url("/cursors/ice/copy.svg") 7 2, copy;
-    --cur-move: url("/cursors/ice/move.svg") 16 16, move;
-    --cur-all-scroll: url("/cursors/ice/move.svg") 16 16, all-scroll;
-    --cur-no-drop: url("/cursors/ice/no-drop.svg") 12 8, no-drop;
-    --cur-not-allowed: url("/cursors/ice/not-allowed.svg") 16 16, not-allowed;
-    --cur-grab: url("/cursors/ice/grab.svg") 18 10, grab;
-    --cur-grabbing: url("/cursors/ice/grabbing.svg") 16 8, grabbing;
-    --cur-zoom-in: url("/cursors/ice/zoom-in.svg") 14 14, zoom-in;
-    --cur-zoom-out: url("/cursors/ice/zoom-out.svg") 14 14, zoom-out;
-    --cur-e-resize: url("/cursors/ice/e-resize.svg") 29 16, e-resize;
-    --cur-n-resize: url("/cursors/ice/n-resize.svg") 16 3, n-resize;
-    --cur-ne-resize: url("/cursors/ice/ne-resize.svg") 29 3, ne-resize;
-    --cur-nw-resize: url("/cursors/ice/nw-resize.svg") 4 3, nw-resize;
-    --cur-s-resize: url("/cursors/ice/s-resize.svg") 16 29, s-resize;
-    --cur-se-resize: url("/cursors/ice/se-resize.svg") 29 29, se-resize;
-    --cur-sw-resize: url("/cursors/ice/sw-resize.svg") 3 29, sw-resize;
-    --cur-w-resize: url("/cursors/ice/w-resize.svg") 3 16, w-resize;
-    --cur-ew-resize: url("/cursors/ice/ew-resize.svg") 16 16, ew-resize;
-    --cur-ns-resize: url("/cursors/ice/ns-resize.svg") 16 16, ns-resize;
-    --cur-nesw-resize: url("/cursors/ice/nesw-resize.svg") 16 16, nesw-resize;
-    --cur-nwse-resize: url("/cursors/ice/nwse-resize.svg") 16 16, nwse-resize;
-    --cur-col-resize: url("/cursors/ice/ew-resize.svg") 16 16, col-resize;
-    --cur-row-resize: url("/cursors/ice/ns-resize.svg") 16 16, row-resize;
-  }
-  html { cursor: var(--cur-default); }
-  :is(a[href], button, [role="button"], select, label, summary, [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"]),
-  :is(a[href], button, [role="button"], select, label, summary) * { cursor: var(--cur-pointer); }
-  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="color"], [type="file"]), textarea, [contenteditable="true"]) { cursor: var(--cur-text); }
-  :is(input[type="checkbox"], input[type="radio"], input[type="range"], input[type="submit"], input[type="button"], input[type="color"], input[type="file"]) { cursor: var(--cur-pointer); }
-  :is(:disabled, [aria-disabled="true"]), :is(:disabled, [aria-disabled="true"]) * { cursor: var(--cur-not-allowed); }
-  [aria-busy="true"] { cursor: var(--cur-progress); }
-  abbr[title] { cursor: var(--cur-help); }
-  [draggable="true"] { cursor: var(--cur-grab); }
-  [draggable="true"]:active { cursor: var(--cur-grabbing); }
-
-  .cursor-default { cursor: var(--cur-default); }
-  .cursor-pointer { cursor: var(--cur-pointer); }
-  .cursor-text { cursor: var(--cur-text); }
-  .cursor-vertical-text { cursor: var(--cur-vertical-text); }
-  .cursor-help { cursor: var(--cur-help); }
-  .cursor-context-menu { cursor: var(--cur-context-menu); }
-  .cursor-progress { cursor: var(--cur-progress); }
-  .cursor-wait { cursor: var(--cur-wait); }
-  .cursor-cell { cursor: var(--cur-cell); }
-  .cursor-crosshair { cursor: var(--cur-crosshair); }
-  .cursor-alias { cursor: var(--cur-alias); }
-  .cursor-copy { cursor: var(--cur-copy); }
-  .cursor-move { cursor: var(--cur-move); }
-  .cursor-all-scroll { cursor: var(--cur-all-scroll); }
-  .cursor-no-drop { cursor: var(--cur-no-drop); }
-  .cursor-not-allowed { cursor: var(--cur-not-allowed); }
-  .cursor-grab { cursor: var(--cur-grab); }
-  .cursor-grabbing { cursor: var(--cur-grabbing); }
-  .cursor-zoom-in { cursor: var(--cur-zoom-in); }
-  .cursor-zoom-out { cursor: var(--cur-zoom-out); }
-  .cursor-e-resize { cursor: var(--cur-e-resize); }
-  .cursor-n-resize { cursor: var(--cur-n-resize); }
-  .cursor-ne-resize { cursor: var(--cur-ne-resize); }
-  .cursor-nw-resize { cursor: var(--cur-nw-resize); }
-  .cursor-s-resize { cursor: var(--cur-s-resize); }
-  .cursor-se-resize { cursor: var(--cur-se-resize); }
-  .cursor-sw-resize { cursor: var(--cur-sw-resize); }
-  .cursor-w-resize { cursor: var(--cur-w-resize); }
-  .cursor-ew-resize { cursor: var(--cur-ew-resize); }
-  .cursor-ns-resize { cursor: var(--cur-ns-resize); }
-  .cursor-nesw-resize { cursor: var(--cur-nesw-resize); }
-  .cursor-nwse-resize { cursor: var(--cur-nwse-resize); }
-  .cursor-col-resize { cursor: var(--cur-col-resize); }
-  .cursor-row-resize { cursor: var(--cur-row-resize); }
-  .cursor-grab:active { cursor: var(--cur-grabbing); }
-  .cursor-name, .cursor-name * { cursor: var(--cur-name); }
-
-  [style*="cursor: default;"], [style*="cursor:default;"] { cursor: var(--cur-default) !important; }
-  [style*="cursor: pointer;"], [style*="cursor:pointer;"] { cursor: var(--cur-pointer) !important; }
-  [style*="cursor: text;"], [style*="cursor:text;"] { cursor: var(--cur-text) !important; }
-  [style*="cursor: vertical-text;"], [style*="cursor:vertical-text;"] { cursor: var(--cur-vertical-text) !important; }
-  [style*="cursor: help;"], [style*="cursor:help;"] { cursor: var(--cur-help) !important; }
-  [style*="cursor: context-menu;"], [style*="cursor:context-menu;"] { cursor: var(--cur-context-menu) !important; }
-  [style*="cursor: progress;"], [style*="cursor:progress;"] { cursor: var(--cur-progress) !important; }
-  [style*="cursor: wait;"], [style*="cursor:wait;"] { cursor: var(--cur-wait) !important; }
-  [style*="cursor: cell;"], [style*="cursor:cell;"] { cursor: var(--cur-cell) !important; }
-  [style*="cursor: crosshair;"], [style*="cursor:crosshair;"] { cursor: var(--cur-crosshair) !important; }
-  [style*="cursor: alias;"], [style*="cursor:alias;"] { cursor: var(--cur-alias) !important; }
-  [style*="cursor: copy;"], [style*="cursor:copy;"] { cursor: var(--cur-copy) !important; }
-  [style*="cursor: move;"], [style*="cursor:move;"] { cursor: var(--cur-move) !important; }
-  [style*="cursor: all-scroll;"], [style*="cursor:all-scroll;"] { cursor: var(--cur-all-scroll) !important; }
-  [style*="cursor: no-drop;"], [style*="cursor:no-drop;"] { cursor: var(--cur-no-drop) !important; }
-  [style*="cursor: not-allowed;"], [style*="cursor:not-allowed;"] { cursor: var(--cur-not-allowed) !important; }
-  [style*="cursor: grab;"], [style*="cursor:grab;"] { cursor: var(--cur-grab) !important; }
-  [style*="cursor: grabbing;"], [style*="cursor:grabbing;"] { cursor: var(--cur-grabbing) !important; }
-  [style*="cursor: zoom-in;"], [style*="cursor:zoom-in;"] { cursor: var(--cur-zoom-in) !important; }
-  [style*="cursor: zoom-out;"], [style*="cursor:zoom-out;"] { cursor: var(--cur-zoom-out) !important; }
-  [style*="cursor: e-resize;"], [style*="cursor:e-resize;"] { cursor: var(--cur-e-resize) !important; }
-  [style*="cursor: n-resize;"], [style*="cursor:n-resize;"] { cursor: var(--cur-n-resize) !important; }
-  [style*="cursor: ne-resize;"], [style*="cursor:ne-resize;"] { cursor: var(--cur-ne-resize) !important; }
-  [style*="cursor: nw-resize;"], [style*="cursor:nw-resize;"] { cursor: var(--cur-nw-resize) !important; }
-  [style*="cursor: s-resize;"], [style*="cursor:s-resize;"] { cursor: var(--cur-s-resize) !important; }
-  [style*="cursor: se-resize;"], [style*="cursor:se-resize;"] { cursor: var(--cur-se-resize) !important; }
-  [style*="cursor: sw-resize;"], [style*="cursor:sw-resize;"] { cursor: var(--cur-sw-resize) !important; }
-  [style*="cursor: w-resize;"], [style*="cursor:w-resize;"] { cursor: var(--cur-w-resize) !important; }
-  [style*="cursor: ew-resize;"], [style*="cursor:ew-resize;"] { cursor: var(--cur-ew-resize) !important; }
-  [style*="cursor: ns-resize;"], [style*="cursor:ns-resize;"] { cursor: var(--cur-ns-resize) !important; }
-  [style*="cursor: nesw-resize;"], [style*="cursor:nesw-resize;"] { cursor: var(--cur-nesw-resize) !important; }
-  [style*="cursor: nwse-resize;"], [style*="cursor:nwse-resize;"] { cursor: var(--cur-nwse-resize) !important; }
-  [style*="cursor: col-resize;"], [style*="cursor:col-resize;"] { cursor: var(--cur-col-resize) !important; }
-  [style*="cursor: row-resize;"], [style*="cursor:row-resize;"] { cursor: var(--cur-row-resize) !important; }
-}
-
-/* ---- Text selection ---- */
+/* ---- Text selection ----
+   Dark highlight (mixed from the near-black accent) with light text on top. */
 ::selection {
   background: color-mix(in oklab, var(--primary) 55%, transparent);
-  color: var(--foreground);
+  color: var(--primary-foreground);
 }
 .dark ::selection {
   background: color-mix(in oklab, var(--secondary) 60%, transparent);
-  color: var(--foreground);
+  color: var(--secondary-foreground);
 }
-/* Gradient text is transparent; give it a solid fill while selected */
+/* Gradient / shiny text is transparent; give it a solid light fill while selected */
 .text-gradient::selection,
-.text-gradient *::selection {
-  color: var(--secondary);
-  -webkit-text-fill-color: var(--secondary);
-  background: color-mix(in oklab, var(--primary) 40%, transparent);
-}
-/* Dark contact block (inverted colors) */
-.bg-foreground ::selection {
-  background: color-mix(in oklab, var(--primary) 70%, transparent);
-  color: var(--foreground);
+.text-gradient *::selection,
+.text-shine::selection,
+.text-shine *::selection,
+.dark .text-gradient::selection,
+.dark .text-gradient *::selection,
+.dark .text-shine::selection,
+.dark .text-shine *::selection,
+/* Dark blocks (inverted colors, e.g. the primary button): a lighter highlight so it shows */
+.bg-foreground ::selection,
+.bg-primary::selection,
+.bg-primary ::selection {
+  background: color-mix(in oklab, var(--primary-foreground) 35%, transparent);
+  color: var(--primary-foreground);
 }
 
 /* ---- Dark theme polish ---- */
-.dark body { background: var(--canvas); }
 .dark .bg-grid {
+  /* Dark mode keeps the layering canvas (body) < background (this layer) */
+  background-color: var(--background);
   background-image:
-    radial-gradient(ellipse 70% 45% at 50% -10%, color-mix(in oklab, var(--secondary) 35%, transparent), transparent 70%),
-    linear-gradient(rgb(248 236 220 / 4%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(248 236 220 / 4%) 1px, transparent 1px);
+    linear-gradient(rgb(250 250 250 / 4%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(250 250 250 / 4%) 1px, transparent 1px);
+}
+.dark .bg-grid::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    var(--background) 85%
+  );
 }
 .dark .glass {
-  background: color-mix(in oklab, var(--card) 62%, transparent);
-  border-color: rgb(248 236 220 / 8%);
+  border-color: rgb(250 250 250 / 8%);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 6%),
     0 10px 40px -16px rgb(0 0 0 / 70%);
 }
-.dark .grain::after { opacity: 0.035; }
 
 .dark .spotlight::before {
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%);
+  mask-image: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(0 0 0 / 22%),
+    transparent 70%
+  );
 }
-.dark .bg-foreground ::selection { color: var(--primary-foreground); }
 
 /* ---- Text gradient (Ember) ----
    Loops back to its first color so the shimmer is seamless.
    Dark mode (and dark panels in light mode) use a lifted version so the darkest stop stays readable. */
-:root { --text-grad: linear-gradient(90deg, #d4621a, #f3ac53, #9a3412, #d4621a); }
-:root.dark, :root:not(.dark) .bg-foreground { --text-grad: linear-gradient(90deg, #ee7a33, #f6b35e, #e0662a, #ee7a33); }
+:root {
+  /* Deep rust so it stays clearly darker than the orange wave behind the hero headline */
+  --text-grad: linear-gradient(
+    90deg,
+    #e11d48,
+    #ea580c,
+    #ca8a04,
+    #0d9488,
+    #2563eb,
+    #7c3aed,
+    #e11d48
+  );
+}
+:root.dark,
+:root:not(.dark) .bg-foreground {
+  --text-grad: linear-gradient(
+    90deg,
+    #fb7185,
+    #fb923c,
+    #facc15,
+    #2dd4bf,
+    #60a5fa,
+    #a78bfa,
+    #fb7185
+  );
+}
 
 /* ---- Thin themed scrollbar ---- */
 html {
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent) transparent;
+  scrollbar-color: color-mix(in oklab, var(--foreground) 25%, transparent)
+    transparent;
 }
 /* WebKit fallback (older Safari) */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
 ::-webkit-scrollbar-thumb {
   background: color-mix(in oklab, var(--foreground) 25%, transparent);
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--secondary) 70%, transparent); }
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--secondary) 70%, transparent);
+}
+
+/* ---- Lì xì (lucky money) New Year effect, lucky-money.tsx ---- */
+.lixi-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+.lixi {
+  position: absolute;
+  top: -80px;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 20%));
+  animation-name: lixi-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  transition: scale 0.15s;
+}
+.lixi:hover {
+  scale: 1.15;
+}
+@keyframes lixi-fall {
+  0% {
+    transform: translate(0, 0) rotate(var(--rot));
+  }
+  25% {
+    transform: translate(18px, 27vh) rotate(calc(var(--rot) * -1));
+  }
+  50% {
+    transform: translate(-14px, 55vh) rotate(var(--rot));
+  }
+  75% {
+    transform: translate(16px, 82vh) rotate(calc(var(--rot) * -1));
+  }
+  100% {
+    transform: translate(0, calc(100vh + 100px)) rotate(var(--rot));
+  }
+}
+.lixi-prize {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 35%);
+  cursor: pointer;
+  animation: intro 0.3s ease both;
+}
+.lixi-card {
+  min-width: 240px;
+  padding: 2rem 2.5rem;
+  border-radius: 1rem;
+  text-align: center;
+  background: linear-gradient(160deg, #e0303a, #a5161e);
+  border: 2px solid #f8c537;
+  box-shadow: 0 20px 60px -10px rgb(214 38 47 / 60%);
+  animation: lixi-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes lixi-pop {
+  from {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+  }
+}
+.lixi-close {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 61;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 9999px;
+  background: #d6262f;
+  color: #fff;
+  font-size: 0.875rem;
+  box-shadow: 0 6px 20px -6px rgb(214 38 47 / 70%);
+}
+
+/* Swinging lantern next to the logo (logo-fireworks.tsx) */
+.logo-lantern {
+  transform-origin: top center;
+  animation: lantern-swing 3s ease-in-out infinite;
+}
+@keyframes lantern-swing {
+  0%,
+  100% {
+    rotate: -8deg;
+  }
+  50% {
+    rotate: 8deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-lantern {
+    animation: none;
+  }
+}
+
+/* ---- Star dots on paper (home page: <Aurora hex />) ----
+   Scattered dots and a few sparkles on a seamless 600px tile, over fine paper grain. */
+.bg-grid.honeycomb {
+  --paper: #f6f5f1;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='%2318181b'%3E%3Ccircle cx='194' cy='91' r='1.2' opacity='0.28'/%3E%3Ccircle cx='493' cy='56' r='1' opacity='0.28'/%3E%3Ccircle cx='304' cy='22' r='0.8' opacity='0.48'/%3E%3Ccircle cx='144' cy='331' r='0.6' opacity='0.7'/%3E%3Ccircle cx='74' cy='134' r='1.2' opacity='0.57'/%3E%3Ccircle cx='37' cy='351' r='0.6' opacity='0.79'/%3E%3Ccircle cx='28' cy='515' r='0.8' opacity='0.48'/%3E%3Ccircle cx='324' cy='343' r='1' opacity='0.7'/%3E%3Ccircle cx='108' cy='349' r='1.2' opacity='0.35'/%3E%3Ccircle cx='58' cy='427' r='1' opacity='0.28'/%3E%3Ccircle cx='124' cy='408' r='0.8' opacity='0.68'/%3E%3Ccircle cx='279' cy='554' r='0.8' opacity='0.41'/%3E%3Ccircle cx='477' cy='419' r='0.6' opacity='0.3'/%3E%3Ccircle cx='180' cy='297' r='0.8' opacity='0.65'/%3E%3Ccircle cx='173' cy='588' r='0.6' opacity='0.53'/%3E%3Ccircle cx='99' cy='205' r='0.8' opacity='0.48'/%3E%3Ccircle cx='577' cy='47' r='1' opacity='0.57'/%3E%3Ccircle cx='525' cy='188' r='1.2' opacity='0.44'/%3E%3Ccircle cx='298' cy='478' r='0.6' opacity='0.71'/%3E%3Ccircle cx='567' cy='284' r='1.2' opacity='0.29'/%3E%3Ccircle cx='439' cy='186' r='1' opacity='0.8'/%3E%3Ccircle cx='493' cy='171' r='0.8' opacity='0.74'/%3E%3Ccircle cx='208' cy='564' r='0.8' opacity='0.34'/%3E%3Ccircle cx='70' cy='35' r='1.6' opacity='0.41'/%3E%3Ccircle cx='443' cy='239' r='1.6' opacity='0.52'/%3E%3Ccircle cx='100' cy='241' r='0.8' opacity='0.74'/%3E%3Ccircle cx='492' cy='518' r='0.8' opacity='0.64'/%3E%3Ccircle cx='592' cy='410' r='0.8' opacity='0.78'/%3E%3Ccircle cx='91' cy='106' r='0.6' opacity='0.61'/%3E%3Ccircle cx='7' cy='499' r='0.6' opacity='0.39'/%3E%3Ccircle cx='2' cy='251' r='0.8' opacity='0.59'/%3E%3Ccircle cx='602' cy='251' r='0.8' opacity='0.59'/%3E%3Ccircle cx='191' cy='75' r='1.6' opacity='0.53'/%3E%3Ccircle cx='371' cy='406' r='0.6' opacity='0.5'/%3E%3Ccircle cx='523' cy='571' r='1.2' opacity='0.69'/%3E%3Ccircle cx='235' cy='239' r='0.6' opacity='0.51'/%3E%3Ccircle cx='240' cy='114' r='0.6' opacity='0.49'/%3E%3Ccircle cx='66' cy='360' r='0.6' opacity='0.25'/%3E%3Ccircle cx='91' cy='61' r='0.8' opacity='0.59'/%3E%3Ccircle cx='42' cy='125' r='0.8' opacity='0.33'/%3E%3Ccircle cx='151' cy='208' r='0.8' opacity='0.51'/%3E%3Ccircle cx='69' cy='293' r='0.8' opacity='0.51'/%3E%3Ccircle cx='187' cy='86' r='1.2' opacity='0.44'/%3E%3Ccircle cx='159' cy='497' r='0.6' opacity='0.53'/%3E%3Ccircle cx='123' cy='571' r='0.8' opacity='0.33'/%3E%3Ccircle cx='326' cy='16' r='1' opacity='0.41'/%3E%3Ccircle cx='386' cy='55' r='1.6' opacity='0.39'/%3E%3Ccircle cx='220' cy='100' r='1.6' opacity='0.37'/%3E%3Ccircle cx='325' cy='302' r='1.2' opacity='0.37'/%3E%3Ccircle cx='487' cy='591' r='1.6' opacity='0.36'/%3E%3Ccircle cx='144' cy='240' r='1.6' opacity='0.37'/%3E%3Ccircle cx='311' cy='213' r='0.6' opacity='0.79'/%3E%3Ccircle cx='474' cy='283' r='0.6' opacity='0.63'/%3E%3Ccircle cx='574' cy='268' r='1.2' opacity='0.79'/%3E%3Ccircle cx='573' cy='219' r='0.6' opacity='0.31'/%3E%3Ccircle cx='282' cy='203' r='0.8' opacity='0.59'/%3E%3Ccircle cx='540' cy='504' r='0.8' opacity='0.75'/%3E%3Ccircle cx='206' cy='386' r='1.6' opacity='0.61'/%3E%3Ccircle cx='546' cy='469' r='1.6' opacity='0.36'/%3E%3Ccircle cx='533' cy='260' r='1.2' opacity='0.43'/%3E%3Ccircle cx='480' cy='583' r='0.8' opacity='0.5'/%3E%3Ccircle cx='446' cy='51' r='0.6' opacity='0.34'/%3E%3Ccircle cx='76' cy='91' r='0.8' opacity='0.69'/%3E%3Ccircle cx='88' cy='496' r='0.8' opacity='0.61'/%3E%3Ccircle cx='210' cy='329' r='0.6' opacity='0.26'/%3E%3Ccircle cx='480' cy='436' r='0.6' opacity='0.54'/%3E%3Ccircle cx='560' cy='260' r='1.6' opacity='0.36'/%3E%3Ccircle cx='524' cy='17' r='0.6' opacity='0.41'/%3E%3Ccircle cx='144' cy='352' r='0.8' opacity='0.55'/%3E%3Ccircle cx='501' cy='37' r='1.2' opacity='0.44'/%3E%3Ccircle cx='275' cy='350' r='1' opacity='0.48'/%3E%3Ccircle cx='551' cy='301' r='1' opacity='0.33'/%3E%3Ccircle cx='306' cy='524' r='1.6' opacity='0.35'/%3E%3Ccircle cx='2' cy='480' r='0.6' opacity='0.33'/%3E%3Ccircle cx='602' cy='480' r='0.6' opacity='0.33'/%3E%3Ccircle cx='371' cy='72' r='0.6' opacity='0.43'/%3E%3Ccircle cx='311' cy='333' r='1.6' opacity='0.68'/%3E%3Ccircle cx='530' cy='34' r='0.6' opacity='0.4'/%3E%3Ccircle cx='463' cy='305' r='1' opacity='0.27'/%3E%3Ccircle cx='536' cy='38' r='0.8' opacity='0.59'/%3E%3Ccircle cx='303' cy='307' r='1.2' opacity='0.4'/%3E%3Ccircle cx='305' cy='484' r='1' opacity='0.77'/%3E%3Ccircle cx='420' cy='526' r='0.8' opacity='0.76'/%3E%3Ccircle cx='536' cy='122' r='0.8' opacity='0.33'/%3E%3Ccircle cx='73' cy='265' r='0.6' opacity='0.62'/%3E%3Ccircle cx='257' cy='128' r='0.8' opacity='0.68'/%3E%3Ccircle cx='538' cy='93' r='1.2' opacity='0.6'/%3E%3Ccircle cx='220' cy='152' r='0.6' opacity='0.78'/%3E%3Ccircle cx='132' cy='572' r='0.8' opacity='0.74'/%3E%3Ccircle cx='98' cy='401' r='0.6' opacity='0.34'/%3E%3Ccircle cx='259' cy='309' r='0.8' opacity='0.48'/%3E%3Ccircle cx='214' cy='55' r='0.8' opacity='0.26'/%3E%3Ccircle cx='332' cy='264' r='0.6' opacity='0.46'/%3E%3Ccircle cx='310' cy='177' r='0.6' opacity='0.31'/%3E%3Ccircle cx='551' cy='137' r='0.6' opacity='0.3'/%3E%3Ccircle cx='163' cy='544' r='0.6' opacity='0.4'/%3E%3Ccircle cx='78' cy='253' r='1.2' opacity='0.7'/%3E%3Ccircle cx='155' cy='90' r='1' opacity='0.56'/%3E%3Ccircle cx='420' cy='54' r='0.6' opacity='0.69'/%3E%3Ccircle cx='110' cy='537' r='0.8' opacity='0.77'/%3E%3Ccircle cx='381' cy='481' r='0.6' opacity='0.58'/%3E%3Ccircle cx='133' cy='159' r='0.6' opacity='0.5'/%3E%3Ccircle cx='203' cy='332' r='0.8' opacity='0.59'/%3E%3Ccircle cx='26' cy='426' r='0.6' opacity='0.78'/%3E%3Ccircle cx='157' cy='109' r='0.8' opacity='0.6'/%3E%3Ccircle cx='319' cy='124' r='0.8' opacity='0.53'/%3E%3Ccircle cx='107' cy='208' r='0.6' opacity='0.8'/%3E%3Ccircle cx='22' cy='11' r='1' opacity='0.55'/%3E%3Ccircle cx='114' cy='285' r='0.8' opacity='0.31'/%3E%3Ccircle cx='491' cy='259' r='0.8' opacity='0.55'/%3E%3Ccircle cx='533' cy='582' r='0.8' opacity='0.63'/%3E%3Ccircle cx='589' cy='206' r='1.6' opacity='0.74'/%3E%3Ccircle cx='437' cy='84' r='0.8' opacity='0.79'/%3E%3Ccircle cx='502' cy='9' r='1.2' opacity='0.66'/%3E%3Ccircle cx='153' cy='98' r='0.6' opacity='0.62'/%3E%3Ccircle cx='229' cy='304' r='0.8' opacity='0.58'/%3E%3Ccircle cx='416' cy='27' r='0.6' opacity='0.34'/%3E%3Ccircle cx='267' cy='158' r='0.8' opacity='0.78'/%3E%3Ccircle cx='328' cy='147' r='0.8' opacity='0.37'/%3E%3Ccircle cx='110' cy='201' r='0.6' opacity='0.51'/%3E%3Ccircle cx='302' cy='121' r='1' opacity='0.68'/%3E%3Ccircle cx='55' cy='490' r='0.6' opacity='0.47'/%3E%3Ccircle cx='25' cy='13' r='0.8' opacity='0.6'/%3E%3Ccircle cx='51' cy='575' r='1.6' opacity='0.66'/%3E%3Ccircle cx='395' cy='430' r='1' opacity='0.46'/%3E%3Ccircle cx='196' cy='591' r='0.6' opacity='0.41'/%3E%3Ccircle cx='371' cy='87' r='1.6' opacity='0.71'/%3E%3Ccircle cx='535' cy='376' r='1.2' opacity='0.64'/%3E%3Ccircle cx='303' cy='546' r='1.6' opacity='0.53'/%3E%3Ccircle cx='501' cy='483' r='1.6' opacity='0.63'/%3E%3Ccircle cx='479' cy='427' r='1.2' opacity='0.6'/%3E%3Ccircle cx='51' cy='25' r='1.2' opacity='0.45'/%3E%3Ccircle cx='63' cy='501' r='1' opacity='0.28'/%3E%3Ccircle cx='11' cy='319' r='0.6' opacity='0.52'/%3E%3Ccircle cx='2' cy='479' r='1.2' opacity='0.76'/%3E%3Ccircle cx='602' cy='479' r='1.2' opacity='0.76'/%3E%3Ccircle cx='539' cy='55' r='1' opacity='0.29'/%3E%3Ccircle cx='442' cy='151' r='0.6' opacity='0.72'/%3E%3Ccircle cx='141' cy='454' r='0.6' opacity='0.66'/%3E%3Ccircle cx='585' cy='296' r='0.8' opacity='0.29'/%3E%3Ccircle cx='546' cy='172' r='0.6' opacity='0.59'/%3E%3Ccircle cx='386' cy='46' r='0.6' opacity='0.43'/%3E%3Ccircle cx='391' cy='416' r='1' opacity='0.56'/%3E%3Cpath opacity='.6' d='M27 49Q27 54 32 54Q27 54 27 59Q27 54 22 54Q27 54 27 49Z'/%3E%3Cpath opacity='.6' d='M396 402Q396 408 402 408Q396 408 396 413Q396 408 391 408Q396 408 396 402Z'/%3E%3Cpath opacity='.6' d='M183 304Q183 309 188 309Q183 309 183 314Q183 309 178 309Q183 309 183 304Z'/%3E%3Cpath opacity='.6' d='M281 81Q281 86 287 86Q281 86 281 92Q281 86 275 86Q281 86 281 81Z'/%3E%3Cpath opacity='.6' d='M132 562Q132 568 137 568Q132 568 132 574Q132 568 126 568Q132 568 132 562Z'/%3E%3Cpath opacity='.6' d='M30 271Q30 277 35 277Q30 277 30 283Q30 277 24 277Q30 277 30 271Z'/%3E%3C/g%3E%3C/svg%3E"),
+    url("/textures/paper-light.webp");
+  background-size:
+    600px 600px,
+    300px 300px;
+}
+.bg-grid.honeycomb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--paper) 55%, transparent);
+}
+.dark .bg-grid.honeycomb {
+  background-color: var(--background);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='%23fafafa'%3E%3Ccircle cx='581' cy='270' r='0.8' opacity='0.46'/%3E%3Ccircle cx='550' cy='558' r='0.6' opacity='0.57'/%3E%3Ccircle cx='85' cy='314' r='0.8' opacity='0.32'/%3E%3Ccircle cx='492' cy='305' r='0.6' opacity='0.64'/%3E%3Ccircle cx='139' cy='539' r='0.8' opacity='0.47'/%3E%3Ccircle cx='95' cy='570' r='1.2' opacity='0.5'/%3E%3Ccircle cx='181' cy='84' r='0.8' opacity='0.46'/%3E%3Ccircle cx='73' cy='199' r='0.8' opacity='0.66'/%3E%3Ccircle cx='503' cy='72' r='0.6' opacity='0.64'/%3E%3Ccircle cx='541' cy='174' r='0.8' opacity='0.29'/%3E%3Ccircle cx='234' cy='522' r='0.6' opacity='0.45'/%3E%3Ccircle cx='257' cy='165' r='0.6' opacity='0.4'/%3E%3Ccircle cx='31' cy='397' r='1.2' opacity='0.76'/%3E%3Ccircle cx='150' cy='159' r='1' opacity='0.42'/%3E%3Ccircle cx='464' cy='471' r='0.8' opacity='0.74'/%3E%3Ccircle cx='487' cy='379' r='1' opacity='0.55'/%3E%3Ccircle cx='432' cy='30' r='1.2' opacity='0.48'/%3E%3Ccircle cx='369' cy='83' r='1.6' opacity='0.41'/%3E%3Ccircle cx='29' cy='556' r='0.6' opacity='0.34'/%3E%3Ccircle cx='249' cy='169' r='0.8' opacity='0.66'/%3E%3Ccircle cx='586' cy='156' r='1.2' opacity='0.38'/%3E%3Ccircle cx='290' cy='401' r='0.6' opacity='0.34'/%3E%3Ccircle cx='97' cy='125' r='1.6' opacity='0.52'/%3E%3Ccircle cx='132' cy='544' r='1.6' opacity='0.5'/%3E%3Ccircle cx='84' cy='115' r='0.6' opacity='0.35'/%3E%3Ccircle cx='334' cy='192' r='0.8' opacity='0.39'/%3E%3Ccircle cx='342' cy='532' r='1.2' opacity='0.73'/%3E%3Ccircle cx='230' cy='448' r='0.6' opacity='0.46'/%3E%3Ccircle cx='203' cy='37' r='0.8' opacity='0.57'/%3E%3Ccircle cx='216' cy='412' r='1' opacity='0.6'/%3E%3Ccircle cx='518' cy='130' r='0.8' opacity='0.74'/%3E%3Ccircle cx='231' cy='387' r='0.8' opacity='0.77'/%3E%3Ccircle cx='509' cy='524' r='0.6' opacity='0.32'/%3E%3Ccircle cx='255' cy='458' r='1.6' opacity='0.51'/%3E%3Ccircle cx='352' cy='0' r='0.8' opacity='0.76'/%3E%3Ccircle cx='352' cy='600' r='0.8' opacity='0.76'/%3E%3Ccircle cx='557' cy='317' r='0.8' opacity='0.78'/%3E%3Ccircle cx='149' cy='65' r='0.6' opacity='0.33'/%3E%3Ccircle cx='583' cy='65' r='1.6' opacity='0.65'/%3E%3Ccircle cx='388' cy='459' r='0.8' opacity='0.3'/%3E%3Ccircle cx='466' cy='1' r='0.6' opacity='0.38'/%3E%3Ccircle cx='466' cy='601' r='0.6' opacity='0.38'/%3E%3Ccircle cx='552' cy='387' r='0.8' opacity='0.78'/%3E%3Ccircle cx='376' cy='317' r='0.8' opacity='0.63'/%3E%3Ccircle cx='67' cy='42' r='1' opacity='0.77'/%3E%3Ccircle cx='115' cy='157' r='1.6' opacity='0.58'/%3E%3Ccircle cx='6' cy='181' r='0.8' opacity='0.4'/%3E%3Ccircle cx='190' cy='504' r='0.6' opacity='0.51'/%3E%3Ccircle cx='141' cy='148' r='0.8' opacity='0.64'/%3E%3Ccircle cx='184' cy='13' r='0.8' opacity='0.74'/%3E%3Ccircle cx='388' cy='49' r='0.6' opacity='0.62'/%3E%3Ccircle cx='555' cy='136' r='0.6' opacity='0.63'/%3E%3Ccircle cx='431' cy='217' r='0.8' opacity='0.36'/%3E%3Ccircle cx='478' cy='443' r='1' opacity='0.29'/%3E%3Ccircle cx='297' cy='120' r='1.6' opacity='0.7'/%3E%3Ccircle cx='138' cy='133' r='1.6' opacity='0.74'/%3E%3Ccircle cx='65' cy='374' r='1' opacity='0.35'/%3E%3Ccircle cx='134' cy='250' r='1.2' opacity='0.28'/%3E%3Ccircle cx='357' cy='553' r='0.6' opacity='0.37'/%3E%3Ccircle cx='584' cy='85' r='0.6' opacity='0.64'/%3E%3Ccircle cx='110' cy='270' r='1.2' opacity='0.74'/%3E%3Ccircle cx='440' cy='-1' r='0.6' opacity='0.43'/%3E%3Ccircle cx='440' cy='599' r='0.6' opacity='0.43'/%3E%3Ccircle cx='111' cy='562' r='1.2' opacity='0.51'/%3E%3Ccircle cx='187' cy='435' r='1.6' opacity='0.46'/%3E%3Ccircle cx='199' cy='102' r='0.6' opacity='0.29'/%3E%3Ccircle cx='48' cy='252' r='0.6' opacity='0.56'/%3E%3Ccircle cx='455' cy='228' r='1.6' opacity='0.7'/%3E%3Ccircle cx='493' cy='259' r='0.6' opacity='0.64'/%3E%3Ccircle cx='117' cy='325' r='0.8' opacity='0.36'/%3E%3Ccircle cx='219' cy='538' r='0.6' opacity='0.6'/%3E%3Ccircle cx='149' cy='375' r='0.8' opacity='0.27'/%3E%3Ccircle cx='21' cy='38' r='0.6' opacity='0.39'/%3E%3Ccircle cx='448' cy='539' r='0.8' opacity='0.45'/%3E%3Ccircle cx='201' cy='572' r='0.6' opacity='0.39'/%3E%3Ccircle cx='430' cy='190' r='0.8' opacity='0.41'/%3E%3Ccircle cx='433' cy='357' r='1.6' opacity='0.6'/%3E%3Ccircle cx='566' cy='15' r='0.6' opacity='0.31'/%3E%3Ccircle cx='429' cy='279' r='1.6' opacity='0.46'/%3E%3Ccircle cx='151' cy='258' r='0.8' opacity='0.32'/%3E%3Ccircle cx='298' cy='5' r='1.2' opacity='0.42'/%3E%3Ccircle cx='415' cy='91' r='0.6' opacity='0.43'/%3E%3Ccircle cx='192' cy='217' r='1.6' opacity='0.58'/%3E%3Ccircle cx='307' cy='235' r='0.6' opacity='0.39'/%3E%3Ccircle cx='39' cy='20' r='1' opacity='0.55'/%3E%3Ccircle cx='96' cy='256' r='0.6' opacity='0.79'/%3E%3Ccircle cx='159' cy='50' r='0.6' opacity='0.48'/%3E%3Ccircle cx='593' cy='583' r='0.6' opacity='0.38'/%3E%3Ccircle cx='250' cy='372' r='1.2' opacity='0.38'/%3E%3Ccircle cx='323' cy='464' r='1.6' opacity='0.32'/%3E%3Ccircle cx='505' cy='176' r='1' opacity='0.4'/%3E%3Ccircle cx='152' cy='156' r='0.8' opacity='0.39'/%3E%3Ccircle cx='147' cy='92' r='1' opacity='0.35'/%3E%3Ccircle cx='39' cy='151' r='0.6' opacity='0.53'/%3E%3Ccircle cx='139' cy='485' r='1.2' opacity='0.51'/%3E%3Ccircle cx='22' cy='3' r='1.6' opacity='0.38'/%3E%3Ccircle cx='22' cy='603' r='1.6' opacity='0.38'/%3E%3Ccircle cx='269' cy='224' r='0.8' opacity='0.38'/%3E%3Ccircle cx='30' cy='360' r='1.6' opacity='0.57'/%3E%3Ccircle cx='558' cy='223' r='1.6' opacity='0.35'/%3E%3Ccircle cx='362' cy='465' r='1.2' opacity='0.77'/%3E%3Ccircle cx='63' cy='358' r='1' opacity='0.44'/%3E%3Ccircle cx='22' cy='204' r='0.6' opacity='0.36'/%3E%3Ccircle cx='153' cy='360' r='1.2' opacity='0.75'/%3E%3Ccircle cx='489' cy='491' r='0.8' opacity='0.62'/%3E%3Ccircle cx='111' cy='187' r='0.6' opacity='0.27'/%3E%3Ccircle cx='297' cy='290' r='0.8' opacity='0.31'/%3E%3Ccircle cx='237' cy='330' r='1.2' opacity='0.54'/%3E%3Ccircle cx='392' cy='239' r='0.8' opacity='0.48'/%3E%3Ccircle cx='170' cy='185' r='0.6' opacity='0.42'/%3E%3Ccircle cx='340' cy='214' r='0.8' opacity='0.26'/%3E%3Ccircle cx='460' cy='481' r='1.2' opacity='0.36'/%3E%3Ccircle cx='437' cy='122' r='0.6' opacity='0.49'/%3E%3Ccircle cx='94' cy='68' r='0.6' opacity='0.47'/%3E%3Ccircle cx='530' cy='277' r='0.6' opacity='0.32'/%3E%3Ccircle cx='31' cy='85' r='1.6' opacity='0.75'/%3E%3Ccircle cx='53' cy='373' r='0.8' opacity='0.66'/%3E%3Ccircle cx='103' cy='209' r='0.6' opacity='0.54'/%3E%3Ccircle cx='555' cy='65' r='0.8' opacity='0.66'/%3E%3Ccircle cx='475' cy='483' r='0.8' opacity='0.32'/%3E%3Ccircle cx='566' cy='585' r='0.8' opacity='0.42'/%3E%3Ccircle cx='365' cy='382' r='0.6' opacity='0.75'/%3E%3Ccircle cx='372' cy='495' r='0.6' opacity='0.6'/%3E%3Ccircle cx='514' cy='373' r='1' opacity='0.72'/%3E%3Ccircle cx='498' cy='110' r='0.6' opacity='0.27'/%3E%3Ccircle cx='563' cy='94' r='0.8' opacity='0.32'/%3E%3Ccircle cx='148' cy='435' r='0.6' opacity='0.27'/%3E%3Ccircle cx='337' cy='454' r='0.6' opacity='0.62'/%3E%3Ccircle cx='195' cy='234' r='0.8' opacity='0.55'/%3E%3Ccircle cx='376' cy='184' r='0.8' opacity='0.42'/%3E%3Ccircle cx='150' cy='234' r='0.8' opacity='0.5'/%3E%3Ccircle cx='263' cy='14' r='1' opacity='0.79'/%3E%3Ccircle cx='279' cy='268' r='1' opacity='0.68'/%3E%3Ccircle cx='275' cy='108' r='0.8' opacity='0.47'/%3E%3Ccircle cx='40' cy='215' r='0.8' opacity='0.3'/%3E%3Ccircle cx='265' cy='306' r='0.6' opacity='0.27'/%3E%3Ccircle cx='78' cy='553' r='0.8' opacity='0.68'/%3E%3Ccircle cx='307' cy='33' r='1' opacity='0.74'/%3E%3Ccircle cx='392' cy='471' r='0.6' opacity='0.72'/%3E%3Ccircle cx='-2' cy='439' r='1.6' opacity='0.31'/%3E%3Ccircle cx='598' cy='439' r='1.6' opacity='0.31'/%3E%3Ccircle cx='79' cy='531' r='0.8' opacity='0.78'/%3E%3Ccircle cx='550' cy='99' r='1.6' opacity='0.65'/%3E%3Ccircle cx='133' cy='500' r='1' opacity='0.67'/%3E%3Ccircle cx='95' cy='538' r='0.8' opacity='0.75'/%3E%3Cpath opacity='.6' d='M276 156Q276 162 282 162Q276 162 276 168Q276 162 270 162Q276 162 276 156Z'/%3E%3Cpath opacity='.6' d='M289 346Q289 351 294 351Q289 351 289 357Q289 351 284 351Q289 351 289 346Z'/%3E%3Cpath opacity='.6' d='M153 224Q153 228 157 228Q153 228 153 233Q153 228 149 228Q153 228 153 224Z'/%3E%3Cpath opacity='.6' d='M246 372Q246 376 250 376Q246 376 246 381Q246 376 241 376Q246 376 246 372Z'/%3E%3Cpath opacity='.6' d='M204 225Q204 231 209 231Q204 231 204 237Q204 231 198 231Q204 231 204 225Z'/%3E%3Cpath opacity='.6' d='M168 446Q168 450 172 450Q168 450 168 454Q168 450 164 450Q168 450 168 446Z'/%3E%3C/g%3E%3C/svg%3E"),
+    url("/textures/paper-dark.webp");
+}
+.dark .bg-grid.honeycomb::before {
+  background: color-mix(in oklab, var(--background) 45%, transparent);
+}

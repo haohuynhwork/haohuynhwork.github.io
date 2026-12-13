@@ -1,10 +1,21 @@
 import { lazy, Suspense, useState } from "react";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { createLucideIcon, Monitor, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/fx";
 import { useI18n } from "@/lib/i18n";
 
-export const THEME_ICON = { system: Monitor, light: Sun, dark: Moon };
+// ◐ with the dark half filled right up to the outline (lucide's Contrast leaves a gap).
+const ContrastFilled = createLucideIcon("contrast-filled", [
+  ["circle", { cx: "12", cy: "12", r: "10", key: "c" }],
+  ["path", { d: "M12 22a10 10 0 0 0 0-20z", fill: "currentColor", key: "h" }],
+]);
+
+export const THEME_ICON = {
+  default: ContrastFilled,
+  system: Monitor,
+  light: Sun,
+  dark: Moon,
+};
 
 const loadMenu = () => import("./theme-menu");
 const ThemeMenu = lazy(loadMenu);

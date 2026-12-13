@@ -5,7 +5,7 @@ CACHE := .cache
 FONTS := $(CACHE)/fonts
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev build preview typecheck lint check clean media media-preview
+.PHONY: help install dev build preview typecheck lint format check clean media media-preview
 
 # Lines starting with `## ---` become section titles in `make help`.
 help: ## Show this help
@@ -35,7 +35,11 @@ typecheck: ## Type-check without building
 lint: ## Lint with oxlint
 	$(PNPM) lint
 
-check: typecheck lint ## Type-check and lint
+format: ## Format code with oxfmt
+	$(PNPM) format
+
+check: typecheck lint ## Type-check and lint (+ formatting)
+	$(PNPM) format:check
 
 ## --- Assets ---
 # Project mockups + demo videos in src/media/<slug>/ (scripts/gen-media.py).

@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a1a0b"/><stop offset="1" stop-color="#e8823f"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#09090b"/><stop offset="1" stop-color="#27272a"/></linearGradient><linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#fafafa"/><stop offset="1" stop-color="#71717a"/></linearGradient><radialGradient id="c" cx="1" cy="0" r=".7"><stop offset="0" stop-color="#fafafa" stop-opacity=".14"/><stop offset=".55" stop-color="#fafafa" stop-opacity=".04"/><stop offset="1" stop-color="#fafafa" stop-opacity="0"/></radialGradient></defs>
   <rect width="1600" height="1000" fill="url(#g)"/>
+  <rect width="1600" height="1000" fill="url(#c)"/>
   <g fill="none" stroke="#fff" stroke-width="6" opacity=".22">
     <rect x="900" y="120" width="560" height="140" rx="12"/>
     <rect x="900" y="300" width="270" height="140" rx="12"/><rect x="1190" y="300" width="270" height="140" rx="12"/>
@@ -8,6 +9,7 @@
     <rect x="1190" y="480" width="125" height="140" rx="12"/><rect x="1335" y="480" width="125" height="140" rx="12"/>
   </g>
   <text x="120" y="250" font-family="ui-monospace, monospace" font-size="56" fill="#fff" opacity=".75">10.0.0.0/24</text>
-  <text x="120" y="760" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="130" letter-spacing="-4" fill="#fff">Subnet</text>
-  <text x="124" y="850" font-family="Inter, system-ui, sans-serif" font-size="48" fill="#fff" opacity=".8">IPv4 subnet calculator in Rust + WebAssembly</text>
+  <text x="120" y="760" font-family="Fraunces, Georgia, serif" font-size="140" letter-spacing="-3" fill="#fff">Subnet</text>
+  <rect x="124" y="790" width="200" height="6" rx="3" fill="url(#r)"/>
+  <text x="124" y="880" font-family="Inter, system-ui, sans-serif" font-size="48" fill="#fff" opacity=".8">IPv4 subnet calculator in Rust + WebAssembly</text>
 </svg>

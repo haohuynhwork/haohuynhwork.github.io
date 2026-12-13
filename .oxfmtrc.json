@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "ignorePatterns": [
+    "src/routeTree.gen.ts",
+    "src/wasm/**",
+    "pnpm-lock.yaml",
+    "public/**",
+    "src/media/**"
+  ]
+}
